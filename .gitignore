@@ -1,0 +1,25 @@
+# Ambiente / segredos
+.env
+.env.*
+!.env.example
+
+# Backend (Java/Maven)
+backend/target/
+*.class
+*.log
+
+# Frontend (Node/Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Temporários
+*.tmp
+*.swp

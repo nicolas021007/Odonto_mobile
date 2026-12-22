@@ -1,0 +1,18 @@
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    br.com.meloodontologia: INFO
+
+# Configuração de CORS (origens explícitas; sem wildcard com credenciais)
+app:
+  cors:
+    origens-permitidas:
+      - http://localhost:5173
+      - http://localhost:3000
+  seguranca:
+    # Fase 1: configuração mínima. Endurecer na Fase 2.
+    cookie-seguro: false
