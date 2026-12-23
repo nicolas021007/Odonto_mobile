@@ -14,5 +14,6 @@ app:
       - http://localhost:5173
       - http://localhost:3000
   seguranca:
-    # Fase 1: configuração mínima. Endurecer na Fase 2.
     cookie-seguro: false
+    nome-cookie: melo_sessao
+    expiracao-sessao-minutos: 480
