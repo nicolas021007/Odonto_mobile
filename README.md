@@ -54,6 +54,7 @@ docker compose up --build -d
 ```
 - Web: `http://localhost:3000`
 - API: `http://localhost:8080`
+- Banco: `localhost:15432` (porta configurável via `POSTGRES_PORTA` no `.env`; padrão 15432 para evitar conflito com outros PostgreSQL locais)
 
 ## Testes
 Backend (requer Docker para Testcontainers):

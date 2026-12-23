@@ -1,3 +1,4 @@
+// O prefixo /api é removido pelo proxy (Vite em dev, Nginx no container) antes de chegar à API.
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
 
 export type ErroApi = {

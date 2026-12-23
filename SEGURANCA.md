@@ -21,5 +21,5 @@ Status inicial: **Fase 1 (base)** — estrutura preparada; endurecimento complet
 - Nenhum segredo em código-fonte ou variáveis `VITE_*`.
 
 ## Evidências por fase
-- Fase 1: estrutura base criada; build/testes registrados no encerramento da fase.
+- **Fase 1**: estrutura base criada; build/testes executados (front: lint, Vitest, Vite build; back: `mvn clean test` com Testcontainers/PostgreSQL e `mvn clean package`; Compose: `banco`, `api`, `web` saudáveis). `npm audit` apontou 6 vulnerabilidades em dependências de teste/desenvolvimento (`vitest`, `jsdom`, `tinypool`, `zod`) com correção somente em versões *major*; avaliar atualização controlada na Fase 6 (ou antes, se aprovado). Verificação OWASP Dependency-Check ainda não concluída nesta fase (depende de base NVD); agendada para o endurecimento final.
 - Fase 2+: preencher com arquivos e testes específicos.

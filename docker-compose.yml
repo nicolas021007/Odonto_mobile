@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-melo}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque_esta_senha_local}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORTA:-15432}:5432"
     volumes:
       - dados_postgres:/var/lib/postgresql/data
     healthcheck:

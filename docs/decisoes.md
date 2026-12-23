@@ -6,7 +6,8 @@
 - **Backend**: Java 21, Spring Boot 3.4.5, Maven (wrapper). Sem Lombok (preferência por explicitude).
 - **Frontend**: React 18.3.1, Vite 6, TypeScript 5.8, Tailwind CSS 3.4.17 (v3 para tokens no `tailwind.config.ts`), npm.
 - **Banco**: PostgreSQL 16 (alpine) no Docker Compose. Migrações com Flyway.
-- **Docker Compose (dev)**: serviços `banco`, `api`, `web`. O `web` usa Nginx para servir o build e fazer proxy de `/api` para a API (mesmo site, alinhado à estratégia de cookie/CSRF da Fase 2).
+- **Docker Compose (dev)**: serviços `banco`, `api`, `web`. O `web` usa Nginx para servir o build e fazer proxy de `/api` para a API (mesmo site, alinhado à estratégia de cookie/CSRF da Fase 2). O prefixo `/api` é removido no proxy, pois os endpoints do Spring Boot são `/api/...` e o front chama `/api/...`.
+- **Porta do banco no Compose**: padrão `15432` no host (configurável por `POSTGRES_PORTA`), para evitar conflito com PostgreSQL já existentes na máquina de desenvolvimento.
 - **Fontes**: Inter, Plus Jakarta Sans e JetBrains Mono hospedadas localmente (`frontend/src/assets/fonts/`, formato woff2, licença OFL). Sem CDN.
 - **Cores/tokens**: definidos em `tailwind.config.ts` conforme identidade do protótipo.
 - **Flyway V1**: cria tabelas base das entidades principais (usuarios, pacientes, profissionais, procedimentos, agendamentos, relatorios, mensagens, clinica). Regras de conflito por duração ficam no serviço (Fase 3).
