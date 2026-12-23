@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MELO ODONTOLOGIA — Protótipo UX/UI Interativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            melo: {
+              dark: '#1B6B32',
+              darkHover: '#145226',
+              light: '#5EB546',
+              lightHover: '#4EA038',
+              soft: '#EAF6EC',
+              mint: '#F3FAF4',
+              bg: '#F4F5F4',
+              surface: '#FFFFFF',
+              border: '#DCE3DE',
+              ink: '#1E2420',
+              muted: '#5A655E'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            'card': '0 4px 20px -4px rgba(27, 107, 50, 0.08), 0 1px 4px rgba(30, 36, 32, 0.04)',
+            'float': '0 14px 32px -8px rgba(27, 107, 50, 0.16)',
+            'device': '0 26px 64px -14px rgba(20, 34, 24, 0.36)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --melo-dark: #1B6B32;
+      --melo-light: #5EB546;
+      --melo-bg: #F4F5F4;
+      --melo-surface: #FFFFFF;
+      --melo-border: #DCE3DE;
+      --melo-ink: #1E2420;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #E9ECEA;
+      color: var(--melo-ink);
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Viewport Desktop vs Moldura Mobile */
+    .viewport-stage.mode-mobile {
+      display: flex;
+      justify-content: center;
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    .viewport-stage.mode-mobile .app-shell {
+      width: 100%;
+      max-width: 412px;
+      min-height: 780px;
+      border-radius: 2.6rem;
+      border: 10px solid #1E2420;
+      box-shadow: var(--tw-shadow-device, 0 26px 64px -14px rgba(20, 34, 24, 0.36));
+      overflow: hidden;
+      background-color: var(--melo-bg);
+    }
+
+    .viewport-stage.mode-desktop {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 2.25rem;
+    }
+
+    .viewport-stage.mode-desktop .app-shell {
+      width: 100%;
+      border-radius: 1.5rem;
+      border: 1px solid var(--melo-border);
+      background-color: var(--melo-bg);
+      box-shadow: 0 12px 36px -12px rgba(27, 107, 50, 0.12);
+      overflow: hidden;
+    }
+
+    .ui-card {
+      background-color: var(--melo-surface);
+      border: 1px solid var(--melo-border);
+      border-radius: 1.125rem;
+      box-shadow: 0 4px 18px -6px rgba(27, 107, 50, 0.07);
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      background-color: var(--melo-dark);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 0.875rem;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 16px -4px rgba(27, 107, 50, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: #145226;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-accent {
+      min-height: 46px;
+      background-color: var(--melo-light);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 0.875rem;
+      transition: transform 0.14s ease, background-color 0.16s ease;
+      box-shadow: 0 6px 16px -4px rgba(94, 181, 70, 0.35);
+    }
+
+    .btn-accent:hover {
+      background-color: #4EA038;
+    }
+
+    .btn-accent:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      background-color: #FFFFFF;
+      color: var(--melo-dark);
+      border: 1.5px solid #C6D3C9;
+      font-weight: 600;
+      border-radius: 0.875rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #EAF6EC;
+      border-color: var(--melo-dark);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 46px;
+      background-color: #FFFFFF;
+      border: 1.5px solid #D2DBD4;
+      border-radius: 0.8rem;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.925rem;
+      color: var(--melo-ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--melo-dark);
+      box-shadow: 0 0 0 3px rgba(27, 107, 50, 0.14);
+    }
+
+    .day-busy {
+      background: repeating-linear-gradient(
+        -45deg,
+        #F3F4F3,
+        #F3F4F3 5px,
+        #E6E9E7 5px,
+        #E6E9E7 10px
+      );
+      color: #8A968E;
+      border: 1px solid #D9DFDB;
+      cursor: not-allowed;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-anim {
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE CONTROLE UX/UI (Viewport, Perfil e Notas de UX/UI) -->
+  <div class="sticky top-0 z-40 bg-[#1E2420] text-white border-b border-white/10 shadow-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Marca + Contexto -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 bg-[#1B6B32] text-white text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#5EB546]/40">
+          <span class="w-2 h-2 rounded-full bg-[#5EB546]"></span>
+          UX/UI Prototype
+        </span>
+        <span class="text-xs sm:text-sm font-semibold text-neutral-100 hidden md:inline">
+          Melo Odontologia — Experiência do Paciente & Gestão Clínica
+        </span>
+      </div>
+
+      <!-- Controles de Modo de Tela, Visão e Painel UX/UI -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Seletor Mobile / Desktop -->
+        <div class="inline-flex bg-white/10 p-0.5 rounded-xl border border-white/10">
+          <button
+            id="btn-viewport-mobile"
+            onclick="setViewportMode('mobile')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+            <span>📱</span>
+            <span>Mobile</span>
+          </button>
+          <button
+            id="btn-viewport-desktop"
+            onclick="setViewportMode('desktop')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+            <span>💻</span>
+            <span>Desktop</span>
+          </button>
+        </div>
+
+        <!-- Troca de Experiência -->
+        <div class="inline-flex bg-white/10 p-0.5 rounded-xl border border-white/10">
+          <button
+            id="btn-role-patient"
+            onclick="switchRole('patient')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">
+            Paciente
+          </button>
+          <button
+            id="btn-role-dentist"
+            onclick="switchRole('dentist')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">
+            Dentista
+          </button>
+        </div>
+
+        <!-- Toggle Notas de UX/UI -->
+        <button
+          id="btn-toggle-ux"
+          onclick="toggleUxPanel()"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#5EB546] hover:bg-[#4EA038] text-white transition flex items-center gap-1.5">
+          <span>✦</span>
+          <span>Notas UX/UI</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO / FEEDBACK DE AÇÃO (Substitui alert()) -->
+  <div id="ux-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-[#1E2420] text-white border border-[#5EB546]/50 rounded-2xl p-3.5 shadow-2xl">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span class="w-6 h-6 rounded-full bg-[#5EB546] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+        <div>
+          <p id="ux-banner-title" class="text-[11px] font-bold uppercase tracking-wider text-[#5EB546]">Ação Concluída</p>
+          <p id="ux-banner-msg" class="text-xs text-neutral-100 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <button onclick="hideBanner()" class="text-xs text-neutral-400 hover:text-white px-1.5 py-0.5">✕</button>
+    </div>
+  </div>
+
+  <!-- ÁREA PRINCIPAL DO PROTÓTIPO -->
+  <div id="viewport-stage" class="viewport-stage mode-mobile">
+    <div class="app-shell flex flex-col">
+
+      <!-- Notch / Status discreto quando em modo Mobile -->
+      <div id="mobile-status-bar" class="bg-white border-b border-[#E5EAE6] px-5 py-2 flex items-center justify-between text-[11px] font-semibold text-[#5A655E]">
+        <span>09:41</span>
+        <span class="w-16 h-1.5 bg-[#DCE3DE] rounded-full"></span>
+        <span class="text-[#1B6B32] font-bold">Melo Odontologia</span>
+      </div>
+
+      <!-- CABEÇALHO DA MARCA DENTRO DO SITE -->
+      <header class="bg-white border-b border-[#DCE3DE] px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <button onclick="goHome()" class="flex items-center text-left focus:outline-none">
+          <span id="header-brand-logo"></span>
+        </button>
+
+        <nav class="flex items-center gap-1.5 sm:gap-2">
+          <button
+            onclick="openSupportInfo()"
+            class="text-xs font-semibold text-[#1B6B32] bg-[#EAF6EC] hover:bg-[#D8EFE0] px-3 py-2 rounded-xl transition">
+            Clínica & Cuidados
+          </button>
+          <button
+            onclick="openRolePortal()"
+            class="text-xs font-semibold text-[#5A655E] hover:text-[#1E2420] bg-[#F4F5F4] px-3 py-2 rounded-xl transition">
+            Trocar Perfil
+          </button>
+        </nav>
+      </header>
+
+      <!-- CONTEÚDO DINÂMICO -->
+      <main id="app-main" class="flex-1 p-4 sm:p-6 space-y-5 screen-anim"></main>
+
+      <!-- NAVEGAÇÃO INFERIOR FIXA (Em telas internas de Paciente ou Dentista) -->
+      <div id="bottom-bar-container"></div>
+
+    </div>
+  </div>
+
+  <!-- GAVETA LATERAL DE NOTAS DE UX/UI -->
+  <aside id="ux-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-[#DCE3DE] shadow-2xl flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-[#DCE3DE] bg-[#F4F5F4] flex items-center justify-between">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">Documentação de Design</span>
+        <h2 class="text-base font-bold text-[#1E2420]">Decisões de UX/UI — Melo Odontologia</h2>
+      </div>
+      <button onclick="toggleUxPanel()" class="w-9 h-9 rounded-xl bg-white border border-[#DCE3DE] font-bold text-sm text-[#1E2420] hover:bg-neutral-100">
+        ✕
+      </button>
+    </div>
+
+    <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm leading-relaxed text-[#1E2420]">
+      <div class="p-3.5 rounded-2xl bg-[#EAF6EC] border border-[#C6DEC9] space-y-1">
+        <p class="font-bold text-[#1B6B32]">1. Redução de Ansiedade Odontológica</p>
+        <p class="text-[#39443D]">Muitas pessoas adiam o dentista por receio de dor ou imprevisibilidade. O fluxo mostra a duração estimada de cada procedimento, oferece um atalho claro de acolhimento/encaixe rápido e apresenta o profissional com seu CRO antes da escolha do horário.</p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-[#F4F5F4] border border-[#DCE3DE] space-y-1">
+        <p class="font-bold text-[#1E2420]">2. Hierarquia Visual & Identidade da Marca</p>
+        <p class="text-[#5A655E]">O verde institucional (<strong>#1B6B32</strong>) ancora ações primárias e títulos, o verde claro (<strong>#5EB546</strong>) sinaliza confirmações e disponibilidade, e o fundo claro (<strong>#F4F5F4</strong> / <strong>#FFFFFF</strong>) garante contraste confortável e leitura limpa.</p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-[#F4F5F4] border border-[#DCE3DE] space-y-1">
+        <p class="font-bold text-[#1E2420]">3. Fluxo Sem Atrito & Estados Claros</p>
+        <p class="text-[#5A655E]">O agendamento avança em etapas curtas (Procedimento → Profissional → Dia → Horário → Revisão), separando visualmente dias/horários disponíveis, selecionados e ocupados, com revisão completa antes da confirmação.</p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-[#F4F5F4] border border-[#DCE3DE] space-y-1">
+        <p class="font-bold text-[#1E2420]">4. Acessibilidade & Ergonomia Mobile</p>
+        <p class="text-[#5A655E]">Botões e seletores possuem altura mínima de 44px–48px, tipografia legível, rótulos explícitos em formulários e alternância instantânea entre visualização Mobile e Desktop para validar o layout em diferentes contextos.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // LOGO OFICIAL VETORIAL DA MELO ODONTOLOGIA
+    // =========================================================================
+    function renderBrandLogo(variant = 'header', heightClass = 'h-8') {
+      if (variant === 'hero') {
+        return `
+          <svg class="${heightClass} w-auto" viewBox="0 0 360 104" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Melo Odontologia">
+            <path d="M16 20 C42 32, 74 32, 100 20 L100 32 C74 44, 42 44, 16 32 Z" fill="#5EB546"/>
+            <path d="M16 36 C42 48, 74 48, 100 36 L100 86 L82 86 L82 62 L34 62 L34 86 L16 86 Z" fill="#1B6B32"/>
+            <text x="116" y="62" fill="#1B6B32" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="46" letter-spacing="3.5">MELO</text>
+            <text x="118" y="85" fill="#1B6B32" font-family="Inter, sans-serif" font-weight="600" font-size="14" letter-spacing="5">ODONTOLOGIA</text>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg class="${heightClass} w-auto" viewBox="0 0 340 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Melo Odontologia">
+          <path d="M10 16 C35 28, 65 28, 90 16 L90 27 C65 39, 35 39, 10 27 Z" fill="#5EB546"/>
+          <path d="M10 31 C35 43, 65 43, 90 31 L90 80 L73 80 L73 58 L27 58 L27 80 L10 80 Z" fill="#1B6B32"/>
+          <text x="105" y="57" fill="#1B6B32" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="43" letter-spacing="3">MELO</text>
+          <text x="107" y="79" fill="#1B6B32" font-family="Inter, sans-serif" font-weight="600" font-size="13.5" letter-spacing="4.6">ODONTOLOGIA</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // ESTADO DO PROTÓTIPO UX/UI
+    // =========================================================================
+    const uiState = {
+      viewportMode: 'mobile', // 'mobile' | 'desktop'
+      screen: 'role-select', // 'role-select' | 'patient-register' | 'patient-app' | 'dentist-register' | 'dentist-app'
+      patientTab: 'home', // 'home' | 'booking' | 'chat' | 'profile' | 'clinic-info'
+      dentistTab: 'dashboard', // 'dashboard' | 'agenda' | 'patients' | 'reports' | 'profile'
+      uxDrawerOpen: false,
+      editingDentistProfile: false,
+
+      // Filtros e estados interativos
+      monthIndex: 0, // 0 = Maio 2026, 1 = Junho 2026
+      agendaFilter: 'Todas', // 'Todas' | 'Próxima' | 'Concluída'
+      patientSearch: '',
+      comfortNote: 'Prefiro explicação passo a passo antes de iniciar o procedimento.',
+
+      // Modal inline dentro do fluxo do dentista
+      dentistModal: null, // null | 'add-patient' | 'add-appointment' | 'add-report'
+
+      patient: {
+        name: 'Lucas Andrade',
+        cpf: '123.456.789-00',
+        phone: '(79) 99999-1234',
+        email: 'lucas.andrade@email.com',
+        birthDate: '14/08/1998',
+        firstVisit: false
+      },
+
+      clinic: {
+        name: 'Melo Odontologia',
+        dentistName: 'Dr. Melo',
+        fullName: 'Rafael de Melo',
+        cro: 'CRO-SE 2841',
+        specialty: 'Clínica Geral, Endodontia & Reabilitação',
+        address: 'Av. Beira Mar, 1240 — Sala 204 • Aracaju/SE',
+        hours: 'Seg a Sex: 08h às 18h • Sáb: 08h às 12h',
+        defaultDuration: '30 min',
+        phone: '(79) 99880-2841',
+        email: 'dr.melo@meloodontologia.com.br'
+      },
+
+      procedures: [
+        {
+          id: 'avaliacao',
+          title: 'Avaliação & Check-up Preventivo',
+          duration: '30 min',
+          badge: 'Primeiro Passo',
+          careTip: 'Sem dor. Conversa inicial, exame clínico e plano de cuidado transparente.',
+          desc: 'Avaliação completa da saúde bucal, gengivas e dentes para definir o melhor cuidado.'
+        },
+        {
+          id: 'limpeza',
+          title: 'Limpeza & Profilaxia',
+          duration: '45 min',
+          badge: 'Prevenção',
+          careTip: 'Remoção suave de tártaro e polimento para sensação de frescor.',
+          desc: 'Profilaxia profissional, remoção de placa e orientação diária de higiene bucal.'
+        },
+        {
+          id: 'ortodontia',
+          title: 'Ortodontia & Manutenção',
+          duration: '30 min',
+          badge: 'Aparelho',
+          careTip: 'Acompanhamento gradual e ajustes leves conforme evolução.',
+          desc: 'Avaliação ortodôntica ou manutenção periódica de aparelho fixo/alinhadores.'
+        },
+        {
+          id: 'estetica',
+          title: 'Restauração Estética / Clareamento',
+          duration: '45 min',
+          badge: 'Sorriso',
+          careTip: 'Materiais com cor natural e proteção da sensibilidade dental.',
+          desc: 'Recuperação estética de dentes ou clareamento com acompanhamento profissional.'
+        },
+        {
+          id: 'urgencia',
+          title: 'Urgência / Dor ou Desconforto',
+          duration: '30 min',
+          badge: 'Atendimento Prioritário',
+          careTip: 'Foco imediato em alívio de dor, fratura ou restauração solta.',
+          desc: 'Encaixe prioritário para aliviar dor aguda, sensibilidade intensa ou imprevistos.'
+        }
+      ],
+
+      professionals: [
+        {
+          id: 'prof-1',
+          name: 'Dr. Melo',
+          cro: 'CRO-SE 2841',
+          role: 'Cirurgião-Dentista • Clínica Geral e Endodontia',
+          approach: 'Atendimento calmo, explicação clara em cada etapa e respeito ao ritmo do paciente.'
+        },
+        {
+          id: 'prof-2',
+          name: 'Dra. Camila Melo',
+          cro: 'CRO-SE 3190',
+          role: 'Cirurgiã-Dentista • Ortodontia e Estética',
+          approach: 'Cuidado minucioso focado em conforto, estética natural e saúde gengival.'
+        }
+      ],
+
+      selectedBooking: {
+        procedureId: 'avaliacao',
+        professionalId: 'prof-1',
+        day: 12,
+        time: '09:30'
+      },
+
+      appointments: [
+        {
+          id: 'c-1',
+          patientName: 'Lucas Andrade',
+          professionalName: 'Dr. Melo',
+          cro: 'CRO-SE 2841',
+          procedure: 'Limpeza & Profilaxia',
+          duration: '45 min',
+          date: '18/05/2026',
+          time: '09:30',
+          status: 'Próxima',
+          notes: 'Retorno preventivo semestral.'
+        },
+        {
+          id: 'c-2',
+          patientName: 'Mariana Costa',
+          professionalName: 'Dr. Melo',
+          cro: 'CRO-SE 2841',
+          procedure: 'Urgência / Dor ou Desconforto',
+          duration: '30 min',
+          date: '18/05/2026',
+          time: '14:00',
+          status: 'Próxima',
+          notes: 'Sensibilidade no dente superior esquerdo.'
+        },
+        {
+          id: 'c-3',
+          patientName: 'Lucas Andrade',
+          professionalName: 'Dr. Melo',
+          cro: 'CRO-SE 2841',
+          procedure: 'Avaliação & Check-up Preventivo',
+          duration: '30 min',
+          date: '12/02/2026',
+          time: '15:00',
+          status: 'Concluída',
+          notes: 'Avaliação concluída com orientações de escovação.'
+        }
+      ],
+
+      patients: [
+        {
+          id: 'pat-1',
+          name: 'Lucas Andrade',
+          phone: '(79) 99999-1234',
+          email: 'lucas.andrade@email.com',
+          birthDate: '14/08/1998',
+          allergies: 'Nenhuma alergia relatada',
+          notes: 'Gosta de ser avisado antes de cada etapa do atendimento.'
+        },
+        {
+          id: 'pat-2',
+          name: 'Mariana Costa',
+          phone: '(79) 98812-4410',
+          email: 'mariana.costa@email.com',
+          birthDate: '22/03/1992',
+          allergies: 'Sensibilidade a dipirona',
+          notes: 'Paciente com leve receio a procedimentos longos.'
+        },
+        {
+          id: 'pat-3',
+          name: 'Pedro Henrique Santos',
+          phone: '(79) 99104-7782',
+          email: 'pedro.santos@email.com',
+          birthDate: '05/11/1985',
+          allergies: 'Nenhuma alergia relatada',
+          notes: 'Acompanhamento ortodôntico regular.'
+        }
+      ],
+
+      messages: [
+        {
+          sender: 'patient',
+          time: '09:10',
+          text: 'Olá, Dr. Melo! Na limpeza de terça eu posso tirar uma dúvida sobre sensibilidade ao tomar gelado?'
+        },
+        {
+          sender: 'dentist',
+          time: '09:13',
+          text: 'Olá, Lucas! Claro, com certeza. Vamos avaliar com calma durante a consulta e já ajustar os cuidados.'
+        }
+      ],
+
+      reports: [
+        {
+          id: 'rep-1',
+          patientName: 'Lucas Andrade',
+          title: 'Avaliação Inicial & Plano Preventivo',
+          date: '12/02/2026',
+          summary: 'Tecidos gengivais saudáveis, sem cáries ativas. Indicada profilaxia preventiva a cada 6 meses.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // CONTROLES GERAIS DE UI
+    // =========================================================================
+    function showBanner(title, msg) {
+      document.getElementById('ux-banner-title').textContent = title;
+      document.getElementById('ux-banner-msg').textContent = msg;
+      document.getElementById('ux-banner').classList.remove('hidden');
+      clearTimeout(window._bannerTimer);
+      window._bannerTimer = setTimeout(() => hideBanner(), 3600);
+    }
+
+    function hideBanner() {
+      document.getElementById('ux-banner').classList.add('hidden');
+    }
+
+    function toggleUxPanel() {
+      uiState.uxDrawerOpen = !uiState.uxDrawerOpen;
+      document.getElementById('ux-drawer').classList.toggle('hidden', !uiState.uxDrawerOpen);
+    }
+
+    function setViewportMode(mode) {
+      uiState.viewportMode = mode;
+      const stage = document.getElementById('viewport-stage');
+      stage.classList.remove('mode-mobile', 'mode-desktop');
+      stage.classList.add(mode === 'mobile' ? 'mode-mobile' : 'mode-desktop');
+      document.getElementById('mobile-status-bar').classList.toggle('hidden', mode !== 'mobile');
+      renderChrome();
+      render();
+    }
+
+    function switchRole(role) {
+      if (role === 'patient') {
+        uiState.screen = 'patient-app';
+        uiState.patientTab = 'home';
+      } else {
+        uiState.screen = 'dentist-app';
+        uiState.dentistTab = 'dashboard';
+        uiState.editingDentistProfile = false;
+      }
+      uiState.dentistModal = null;
+      renderChrome();
+      render();
+    }
+
+    function goHome() {
+      if (uiState.screen === 'patient-app') {
+        uiState.patientTab = 'home';
+      } else if (uiState.screen === 'dentist-app') {
+        uiState.dentistTab = 'dashboard';
+        uiState.editingDentistProfile = false;
+      } else {
+        uiState.screen = 'role-select';
+      }
+      render();
+    }
+
+    function openRolePortal() {
+      uiState.screen = 'role-select';
+      uiState.dentistModal = null;
+      render();
+    }
+
+    function openSupportInfo() {
+      if (uiState.screen !== 'patient-app') {
+        uiState.screen = 'patient-app';
+      }
+      uiState.patientTab = 'clinic-info';
+      render();
+    }
+
+    function renderChrome() {
+      document.getElementById('header-brand-logo').innerHTML = renderBrandLogo('header', 'h-8');
+
+      const mBtn = document.getElementById('btn-viewport-mobile');
+      const dBtn = document.getElementById('btn-viewport-desktop');
+      mBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
+        uiState.viewportMode === 'mobile' ? 'bg-[#1B6B32] text-white' : 'text-neutral-300 hover:text-white'
+      }`;
+      dBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
+        uiState.viewportMode === 'desktop' ? 'bg-[#1B6B32] text-white' : 'text-neutral-300 hover:text-white'
+      }`;
+
+      const isPatientSide = uiState.screen.startsWith('patient');
+      const isDentistSide = uiState.screen.startsWith('dentist');
+      const pRoleBtn = document.getElementById('btn-role-patient');
+      const dRoleBtn = document.getElementById('btn-role-dentist');
+
+      pRoleBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+        isPatientSide ? 'bg-[#5EB546] text-white' : 'text-neutral-300 hover:text-white'
+      }`;
+      dRoleBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+        isDentistSide ? 'bg-[#5EB546] text-white' : 'text-neutral-300 hover:text-white'
+      }`;
+    }
+
+    // =========================================================================
+    // TELA INICIAL — ESCOLHA DE PERFIL
+    // =========================================================================
+    function renderRoleSelectScreen() {
+      const gridCols = uiState.viewportMode === 'desktop' ? 'sm:grid-cols-2' : 'grid-cols-1';
+
+      return `
+        <div class="space-y-5">
+          <div class="ui-card p-5 sm:p-7 text-center space-y-3">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1B6B32] bg-[#EAF6EC] px-3 py-1 rounded-full">
+              Atendimento Odontológico Humanizado
+            </span>
+            <div class="flex justify-center pt-1">
+              ${renderBrandLogo('hero', 'h-20 sm:h-24')}
+            </div>
+            <p class="text-xs sm:text-sm text-[#5A655E] max-w-xl mx-auto leading-relaxed">
+              Agende consultas com tranquilidade, conheça o tempo estimado de cada procedimento e acompanhe seu cuidado em um só lugar.
+            </p>
+          </div>
+
+          <div class="grid ${gridCols} gap-4">
+            <!-- Cartão Paciente -->
+            <button
+              onclick="uiState.screen = 'patient-register'; render();"
+              class="ui-card p-5 text-left hover:border-[#1B6B32] border-2 border-transparent transition flex items-start gap-4 group">
+              <div class="w-12 h-12 rounded-2xl bg-[#1B6B32] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+              </div>
+              <div class="flex-1 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-bold text-[#1E2420]">Sou Paciente</h2>
+                  <span class="text-[#1B6B32] font-bold">→</span>
+                </div>
+                <p class="text-xs text-[#5A655E] leading-relaxed">
+                  Escolha o procedimento, veja a duração, selecione dia e horário e fale com o consultório.
+                </p>
+              </div>
+            </button>
+
+            <!-- Cartão Dentista / Consultório -->
+            <button
+              onclick="uiState.screen = 'dentist-register'; render();"
+              class="ui-card p-5 text-left hover:border-[#5EB546] border-2 border-transparent transition flex items-start gap-4 group">
+              <div class="w-12 h-12 rounded-2xl bg-[#5EB546] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+              </div>
+              <div class="flex-1 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-bold text-[#1E2420]">Sou Dentista / Equipe</h2>
+                  <span class="text-[#1B6B32] font-bold">→</span>
+                </div>
+                <p class="text-xs text-[#5A655E] leading-relaxed">
+                  Visualize a agenda do dia, cadastre pacientes com observações clínicas e registre relatórios.
+                </p>
+              </div>
+            </button>
+          </div>
+
+          <div class="ui-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5A655E]">
+            <span><strong class="text-[#1B6B32]">${uiState.clinic.dentistName}</strong> (${uiState.clinic.cro}) • ${uiState.clinic.name}</span>
+            <span>${uiState.clinic.hours}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CADASTRO DO PACIENTE
+    // =========================================================================
+    function renderPatientRegisterScreen() {
+      return `
+        <div class="max-w-lg mx-auto space-y-4">
+          <button onclick="uiState.screen = 'role-select'; render();" class="text-xs font-bold text-[#1B6B32] hover:underline">
+            ← Voltar à escolha de perfil
+          </button>
+
+          <div class="ui-card p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">Cadastro do Paciente</span>
+              <h1 class="text-xl font-bold text-[#1E2420] mt-0.5">Crie seu acesso rápido</h1>
+              <p class="text-xs text-[#5A655E] mt-1">Seus dados ajudam a equipe a preparar seu atendimento com comodidade.</p>
+            </div>
+
+            <form onsubmit="submitPatientRegister(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-[#1E2420] mb-1">Nome Completo</label>
+                <input type="text" id="p-name" class="field-input" value="${uiState.patient.name}" required />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">CPF</label>
+                  <input type="text" id="p-cpf" class="field-input" value="${uiState.patient.cpf}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Data de Nascimento</label>
+                  <input type="text" id="p-birth" class="field-input" value="${uiState.patient.birthDate}" required />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Telefone / WhatsApp</label>
+                  <input type="tel" id="p-phone" class="field-input" value="${uiState.patient.phone}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">E-mail</label>
+                  <input type="email" id="p-email" class="field-input" value="${uiState.patient.email}" required />
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2.5 pt-1 text-xs text-[#1E2420] cursor-pointer">
+                <input type="checkbox" id="p-first-visit" ${uiState.patient.firstVisit ? 'checked' : ''} class="w-4 h-4 accent-[#1B6B32] rounded" />
+                <span>É a minha primeira consulta na Melo Odontologia</span>
+              </label>
+
+              <button type="submit" class="btn-primary w-full text-sm mt-2">
+                Confirmar e Continuar
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitPatientRegister(e) {
+      e.preventDefault();
+      uiState.patient.name = document.getElementById('p-name').value.trim();
+      uiState.patient.cpf = document.getElementById('p-cpf').value.trim();
+      uiState.patient.birthDate = document.getElementById('p-birth').value.trim();
+      uiState.patient.phone = document.getElementById('p-phone').value.trim();
+      uiState.patient.email = document.getElementById('p-email').value.trim();
+      uiState.patient.firstVisit = document.getElementById('p-first-visit').checked;
+      uiState.screen = 'patient-app';
+      uiState.patientTab = 'home';
+      showBanner('Perfil Pronto', `Bem-vindo(a), ${uiState.patient.name.split(' ')[0]}!`);
+      render();
+    }
+
+    // =========================================================================
+    // EXPERIÊNCIA DO PACIENTE
+    // =========================================================================
+    function renderPatientBottomBar() {
+      const tabs = [
+        { id: 'home', label: 'Início', icon: '⌂' },
+        { id: 'booking', label: 'Agendar', icon: '◷' },
+        { id: 'chat', label: 'Chat', icon: '✉' },
+        { id: 'profile', label: 'Perfil', icon: '☺' }
+      ];
+
+      return `
+        <div class="bg-white border-t border-[#DCE3DE] px-2 py-1.5 grid grid-cols-4 gap-1">
+          ${tabs.map(t => {
+            const active = uiState.patientTab === t.id;
+            return `
+              <button
+                onclick="uiState.patientTab = '${t.id}'; if('${t.id}'==='booking') uiState.bookingStep = 1; render();"
+                class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
+                  active ? 'bg-[#EAF6EC] text-[#1B6B32] font-bold' : 'text-[#5A655E] hover:text-[#1E2420] font-medium'
+                }">
+                <span class="text-sm leading-none">${t.icon}</span>
+                <span class="text-[11px]">${t.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderPatientAppScreen() {
+      switch (uiState.patientTab) {
+        case 'home': return renderPatientHome();
+        case 'booking': return renderPatientBookingWizard();
+        case 'chat': return renderPatientChat();
+        case 'profile': return renderPatientProfile();
+        case 'clinic-info': return renderClinicCareInfo();
+        default: return renderPatientHome();
+      }
+    }
+
+    function renderPatientHome() {
+      const upcoming = uiState.appointments.filter(a => a.status === 'Próxima');
+      const grid2 = uiState.viewportMode === 'desktop' ? 'sm:grid-cols-2' : 'grid-cols-1';
+
+      return `
+        <div class="space-y-5">
+          <!-- Cartão de Boas-Vindas & Acolhimento -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#1B6B32] to-[#145326] text-white p-5 sm:p-6 shadow-float space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+                ${uiState.clinic.name}
+              </span>
+              <span class="text-xs font-semibold text-[#A6F092]">● Horários disponíveis</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <h1 class="text-xl sm:text-2xl font-bold leading-snug">
+                Olá, ${uiState.patient.name.split(' ')[0]} — seu sorriso em boas mãos.
+              </h1>
+              <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
+                Aqui você escolhe o tratamento, vê o tempo estimado de atendimento e agenda sem pressa nem filas.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                onclick="uiState.patientTab = 'booking'; uiState.bookingStep = 1; render();"
+                class="btn-accent flex-1 text-sm px-4 flex items-center justify-center gap-2">
+                <span>+ Agendar Consulta</span>
+              </button>
+              <button
+                onclick="startUrgencyBooking()"
+                class="min-h-[46px] px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
+                Estou com dor / Urgência
+              </button>
+            </div>
+          </div>
+
+          <!-- Cartão de Conforto & Redução de Ansiedade -->
+          <div class="ui-card p-4 border-l-4 border-l-[#5EB546] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">Cuidado Sem Pressa</span>
+              <p class="text-xs sm:text-sm font-medium text-[#1E2420]">
+                ${uiState.comfortNote}
+              </p>
+            </div>
+            <button
+              onclick="uiState.patientTab = 'profile'; render();"
+              class="btn-secondary px-3.5 text-xs shrink-0">
+              Ajustar preferência
+            </button>
+          </div>
+
+          <!-- Procedimentos em Destaque -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold text-[#1E2420]">Procedimentos e Duração Estimada</h2>
+              <button onclick="uiState.patientTab = 'booking'; uiState.bookingStep = 1; render();" class="text-xs font-bold text-[#1B6B32] hover:underline">
+                Ver todos →
+              </button>
+            </div>
+
+            <div class="grid ${grid2} gap-3">
+              ${uiState.procedures.slice(0, 4).map(proc => `
+                <button
+                  onclick="selectProcedureAndGo('${proc.id}')"
+                  class="ui-card p-4 text-left hover:border-[#1B6B32] border border-[#DCE3DE] transition space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold bg-[#EAF6EC] text-[#1B6B32] px-2.5 py-0.5 rounded-full">
+                      ${proc.badge}
+                    </span>
+                    <span class="font-mono text-xs font-semibold text-[#5A655E]">${proc.duration}</span>
+                  </div>
+                  <p class="text-sm font-bold text-[#1E2420]">${proc.title}</p>
+                  <p class="text-xs text-[#5A655E] line-clamp-2">${proc.careTip}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Próximas Consultas -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold text-[#1E2420]">Suas Próximas Consultas</h2>
+              <span class="text-xs font-bold text-[#1B6B32] bg-[#EAF6EC] px-2.5 py-0.5 rounded-full">
+                ${upcoming.length} agendada(s)
+              </span>
+            </div>
+
+            ${upcoming.length === 0 ? `
+              <div class="ui-card p-5 text-center text-xs text-[#5A655E]">
+                Você não possui consultas futuras no momento.
+              </div>
+            ` : `
+              <div class="grid ${grid2} gap-3">
+                ${upcoming.map(item => `
+                  <div class="ui-card p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-bold text-[#1B6B32]">${item.procedure}</p>
+                        <p class="text-xs text-[#5A655E]">${item.professionalName} • ${item.cro}</p>
+                      </div>
+                      <span class="text-[10px] font-bold bg-[#5EB546] text-white px-2.5 py-1 rounded-full shrink-0">
+                        Confirmada
+                      </span>
+                    </div>
+                    <div class="pt-2 border-t border-[#EDF1EE] flex items-center justify-between text-xs font-semibold text-[#1E2420]">
+                      <span>📅 ${item.date}</span>
+                      <span class="font-mono">⏰ ${item.time} (${item.duration})</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectProcedureAndGo(procId) {
+      uiState.selectedBooking.procedureId = procId;
+      uiState.patientTab = 'booking';
+      uiState.bookingStep = 2;
+      render();
+    }
+
+    function startUrgencyBooking() {
+      uiState.selectedBooking.procedureId = 'urgencia';
+      uiState.selectedBooking.professionalId = 'prof-1';
+      uiState.patientTab = 'booking';
+      uiState.bookingStep = 3;
+      showBanner('Encaixe Prioritário', 'Selecionamos Urgência / Dor ou Desconforto. Escolha o melhor dia.');
+      render();
+    }
+
+    // =========================================================================
+    // FLUXO DE AGENDAMENTO EM 6 ETAPAS (PACIENTE)
+    // =========================================================================
+    function renderPatientBookingWizard() {
+      const proc = uiState.procedures.find(p => p.id === uiState.selectedBooking.procedureId) || uiState.procedures[0];
+      const prof = uiState.professionals.find(p => p.id === uiState.selectedBooking.professionalId) || uiState.professionals[0];
+      const monthName = uiState.monthIndex === 0 ? 'Maio 2026' : 'Junho 2026';
+      const monthCode = uiState.monthIndex === 0 ? '05' : '06';
+      const formattedDate = `${String(uiState.selectedBooking.day).padStart(2, '0')}/${monthCode}/2026`;
+
+      const stepLabels = [
+        '1. Procedimento',
+        '2. Profissional',
+        '3. Dia',
+        '4. Horário',
+        '5. Revisão',
+        '6. Confirmado'
+      ];
+
+      const morningTimes = [
+        { time: '08:00', busy: false },
+        { time: '09:30', busy: false },
+        { time: '11:00', busy: proc.duration === '60 min' }
+      ];
+
+      const afternoonTimes = [
+        { time: '14:00', busy: false },
+        { time: '15:30', busy: true },
+        { time: '17:00', busy: false }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <!-- Indicador de Etapas -->
+          <div class="ui-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1B6B32]">${stepLabels[uiState.bookingStep - 1]}</span>
+              <span class="text-[11px] font-mono font-semibold text-[#5A655E]">Etapa ${uiState.bookingStep} de 6</span>
+            </div>
+            <div class="grid grid-cols-6 gap-1.5">
+              ${[1, 2, 3, 4, 5, 6].map(n => `
+                <div class="h-1.5 rounded-full ${
+                  n < uiState.bookingStep ? 'bg-[#5EB546]' : n === uiState.bookingStep ? 'bg-[#1B6B32]' : 'bg-[#E2E7E3]'
+                }"></div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- PASSO 1: PROCEDIMENTO -->
+          ${uiState.bookingStep === 1 ? `
+            <div class="space-y-3">
+              <div class="px-0.5">
+                <h1 class="text-lg font-bold text-[#1E2420]">O que você precisa hoje?</h1>
+                <p class="text-xs text-[#5A655E]">Cada tratamento mostra o tempo estimado na cadeira odontológica.</p>
+              </div>
+
+              <div class="grid ${uiState.viewportMode === 'desktop' ? 'sm:grid-cols-2' : 'grid-cols-1'} gap-3">
+                ${uiState.procedures.map(item => {
+                  const selected = uiState.selectedBooking.procedureId === item.id;
+                  return `
+                    <button
+                      onclick="uiState.selectedBooking.procedureId = '${item.id}'; render();"
+                      class="p-4 rounded-2xl border-2 text-left transition space-y-2 ${
+                        selected ? 'border-[#1B6B32] bg-[#EAF6EC]' : 'border-[#DCE3DE] bg-white hover:border-[#9CC5A8]'
+                      }">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                          selected ? 'bg-[#1B6B32] text-white' : 'bg-[#F4F5F4] text-[#1E2420]'
+                        }">${item.badge}</span>
+                        <span class="font-mono text-xs font-bold text-[#1B6B32]">⏱ ${item.duration}</span>
+                      </div>
+                      <h2 class="text-sm font-bold text-[#1E2420]">${item.title}</h2>
+                      <p class="text-xs text-[#5A655E] leading-relaxed">${item.desc}</p>
+                      <p class="text-[11px] font-medium text-[#1B6B32] bg-white/80 px-2.5 py-1.5 rounded-xl border border-[#DCE3DE]">
+                        💚 ${item.careTip}
+                      </p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <button onclick="uiState.bookingStep = 2; render();" class="btn-primary w-full text-sm">
+                Continuar para Profissional →
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- PASSO 2: PROFISSIONAL -->
+          ${uiState.bookingStep === 2 ? `
+            <div class="space-y-3">
+              <div class="ui-card p-3.5 bg-[#F3FAF4] flex items-center justify-between text-xs">
+                <span>Procedimento: <strong class="text-[#1E2420]">${proc.title}</strong></span>
+                <span class="font-mono font-bold text-[#1B6B32]">${proc.duration}</span>
+              </div>
+
+              <div>
+                <h1 class="text-lg font-bold text-[#1E2420]">Escolha o profissional</h1>
+                <p class="text-xs text-[#5A655E]">Conheça a especialidade e o registro CRO de quem vai te atender.</p>
+              </div>
+
+              <div class="space-y-3">
+                ${uiState.professionals.map(person => {
+                  const selected = uiState.selectedBooking.professionalId === person.id;
+                  return `
+                    <button
+                      onclick="uiState.selectedBooking.professionalId = '${person.id}'; render();"
+                      class="w-full p-4 rounded-2xl border-2 text-left transition flex items-start gap-3.5 ${
+                        selected ? 'border-[#1B6B32] bg-[#EAF6EC]' : 'border-[#DCE3DE] bg-white hover:border-[#9CC5A8]'
+                      }">
+                      <div class="w-12 h-12 rounded-2xl bg-[#1B6B32] text-white font-bold text-base flex items-center justify-center shrink-0">
+                        ${person.name.split(' ')[1]?.[0] || 'M'}
+                      </div>
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <h2 class="text-sm sm:text-base font-bold text-[#1E2420]">${person.name}</h2>
+                          <span class="font-mono text-[11px] font-bold text-[#1B6B32] bg-white px-2 py-0.5 rounded-md border border-[#DCE3DE]">
+                            ${person.cro}
+                          </span>
+                        </div>
+                        <p class="text-xs font-semibold text-[#1B6B32]">${person.role}</p>
+                        <p class="text-xs text-[#5A655E] leading-relaxed">${person.approach}</p>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="uiState.bookingStep = 1; render();" class="btn-secondary text-xs sm:text-sm">← Voltar</button>
+                <button onclick="uiState.bookingStep = 3; render();" class="btn-primary text-xs sm:text-sm">Escolher Dia →</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- PASSO 3: CALENDÁRIO -->
+          ${uiState.bookingStep === 3 ? `
+            <div class="space-y-3">
+              <div>
+                <h1 class="text-lg font-bold text-[#1E2420]">Escolha o dia da consulta</h1>
+                <p class="text-xs text-[#5A655E]">Atendimento com ${prof.name} (${prof.cro}) • ${proc.title}</p>
+              </div>
+
+              <div class="ui-card p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                  <button
+                    onclick="uiState.monthIndex = 0; render();"
+                    class="min-h-[38px] px-3 rounded-xl text-xs font-bold border ${
+                      uiState.monthIndex === 0 ? 'bg-[#1B6B32] text-white border-[#1B6B32]' : 'bg-[#F4F5F4] text-[#1E2420] border-[#DCE3DE]'
+                    }">
+                    ‹ Maio
+                  </button>
+                  <h2 class="text-sm sm:text-base font-bold text-[#1E2420]">${monthName}</h2>
+                  <button
+                    onclick="uiState.monthIndex = 1; render();"
+                    class="min-h-[38px] px-3 rounded-xl text-xs font-bold border ${
+                      uiState.monthIndex === 1 ? 'bg-[#1B6B32] text-white border-[#1B6B32]' : 'bg-[#F4F5F4] text-[#1E2420] border-[#DCE3DE]'
+                    }">
+                    Junho ›
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#1B6B32]">
+                  <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1.5 text-center text-xs">
+                  ${uiState.monthIndex === 0
+                    ? '<div></div><div></div><div></div><div></div><div></div>'
+                    : '<div></div>'
+                  }
+                  ${Array.from({ length: uiState.monthIndex === 0 ? 31 : 30 }, (_, idx) => {
+                    const day = idx + 1;
+                    const busy = uiState.monthIndex === 0
+                      ? [3, 4, 10, 17, 24, 31].includes(day)
+                      : [7, 14, 21, 28].includes(day);
+                    const isSelected = uiState.selectedBooking.day === day;
+
+                    if (busy) {
+                      return `<div class="h-10 rounded-xl day-busy flex items-center justify-center text-[11px]" title="Indisponível">${day}</div>`;
+                    }
+
+                    return `
+                      <button
+                        onclick="uiState.selectedBooking.day = ${day}; render();"
+                        class="h-10 rounded-xl font-bold transition ${
+                          isSelected
+                            ? 'bg-[#1B6B32] text-white ring-2 ring-[#5EB546]'
+                            : 'bg-[#F4F5F4] text-[#1E2420] hover:bg-[#EAF6EC]'
+                        }">
+                        ${day}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Legenda clara de estados -->
+                <div class="pt-3 border-t border-[#EDF1EE] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5A655E]">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded bg-[#1B6B32] inline-block"></span> Selecionado
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded bg-[#F4F5F4] border border-[#CFD7D1] inline-block"></span> Disponível
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded day-busy inline-block"></span> Ocupado / Fechado
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="uiState.bookingStep = 2; render();" class="btn-secondary text-xs sm:text-sm">← Voltar</button>
+                <button onclick="uiState.bookingStep = 4; render();" class="btn-primary text-xs sm:text-sm">Ver Horários →</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- PASSO 4: HORÁRIOS -->
+          ${uiState.bookingStep === 4 ? `
+            <div class="space-y-3">
+              <div>
+                <h1 class="text-lg font-bold text-[#1E2420]">Escolha o horário</h1>
+                <p class="text-xs text-[#5A655E]">Dia selecionado: <strong class="font-mono text-[#1B6B32]">${formattedDate}</strong> • Duração: <strong class="font-mono">${proc.duration}</strong></p>
+              </div>
+
+              <div class="ui-card p-4 space-y-4">
+                <div class="space-y-2">
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#1B6B32]">Manhã</p>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${morningTimes.map(slot => slot.busy ? `
+                      <div class="min-h-[46px] rounded-xl day-busy flex items-center justify-center font-mono text-xs">${slot.time}</div>
+                    ` : `
+                      <button
+                        onclick="uiState.selectedBooking.time = '${slot.time}'; render();"
+                        class="min-h-[46px] rounded-xl font-mono font-bold text-xs sm:text-sm transition ${
+                          uiState.selectedBooking.time === slot.time
+                            ? 'bg-[#1B6B32] text-white ring-2 ring-[#5EB546]'
+                            : 'bg-[#F4F5F4] text-[#1E2420] border border-[#DCE3DE] hover:border-[#1B6B32]'
+                        }">
+                        ${slot.time}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#1B6B32]">Tarde</p>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${afternoonTimes.map(slot => slot.busy ? `
+                      <div class="min-h-[46px] rounded-xl day-busy flex items-center justify-center font-mono text-xs">${slot.time}</div>
+                    ` : `
+                      <button
+                        onclick="uiState.selectedBooking.time = '${slot.time}'; render();"
+                        class="min-h-[46px] rounded-xl font-mono font-bold text-xs sm:text-sm transition ${
+                          uiState.selectedBooking.time === slot.time
+                            ? 'bg-[#1B6B32] text-white ring-2 ring-[#5EB546]'
+                            : 'bg-[#F4F5F4] text-[#1E2420] border border-[#DCE3DE] hover:border-[#1B6B32]'
+                        }">
+                        ${slot.time}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="uiState.bookingStep = 3; render();" class="btn-secondary text-xs sm:text-sm">← Voltar</button>
+                <button onclick="uiState.bookingStep = 5; render();" class="btn-primary text-xs sm:text-sm">Revisar Consulta →</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- PASSO 5: REVISÃO TRANSPARENTE -->
+          ${uiState.bookingStep === 5 ? `
+            <div class="space-y-3">
+              <div>
+                <h1 class="text-lg font-bold text-[#1E2420]">Revise os detalhes</h1>
+                <p class="text-xs text-[#5A655E]">Confira se todas as informações estão certas antes de confirmar.</p>
+              </div>
+
+              <div class="ui-card p-5 space-y-3 text-xs sm:text-sm">
+                <div class="flex justify-between gap-2 py-1.5 border-b border-[#F0F3F1]">
+                  <span class="text-[#5A655E]">Paciente</span>
+                  <strong class="text-[#1E2420] text-right">${uiState.patient.name}</strong>
+                </div>
+                <div class="flex justify-between gap-2 py-1.5 border-b border-[#F0F3F1]">
+                  <span class="text-[#5A655E]">Consultório</span>
+                  <strong class="text-[#1B6B32] text-right">${uiState.clinic.name}</strong>
+                </div>
+                <div class="flex justify-between gap-2 py-1.5 border-b border-[#F0F3F1]">
+                  <span class="text-[#5A655E]">Profissional</span>
+                  <strong class="text-[#1E2420] text-right">${prof.name} (${prof.cro})</strong>
+                </div>
+                <div class="flex justify-between gap-2 py-1.5 border-b border-[#F0F3F1]">
+                  <span class="text-[#5A655E]">Procedimento</span>
+                  <strong class="text-[#1E2420] text-right">${proc.title}</strong>
+                </div>
+                <div class="flex justify-between gap-2 py-1.5 border-b border-[#F0F3F1]">
+                  <span class="text-[#5A655E]">Duração estimada</span>
+                  <strong class="font-mono text-[#1B6B32]">${proc.duration}</strong>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#EAF6EC] border border-[#BBDAC3] text-center">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#1B6B32]">Data e Horário</span>
+                  <strong class="text-base font-mono text-[#1E2420]">${formattedDate} às ${uiState.selectedBooking.time}</strong>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="uiState.bookingStep = 4; render();" class="btn-secondary text-xs sm:text-sm">← Alterar</button>
+                <button onclick="confirmBookingStep()" class="btn-primary text-xs sm:text-sm">Confirmar Consulta ✓</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- PASSO 6: CONFIRMAÇÃO E LEMBRETE -->
+          ${uiState.bookingStep === 6 ? `
+            <div class="ui-card p-6 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-full bg-[#5EB546] text-white flex items-center justify-center shadow-md">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+
+              <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">Agendamento Confirmado</span>
+                <h1 class="text-xl font-bold text-[#1E2420]">Consulta marcada com sucesso!</h1>
+                <p class="text-xs sm:text-sm text-[#5A655E] leading-relaxed">
+                  <strong>${proc.title}</strong> com <strong>${prof.name}</strong> no dia <strong>${formattedDate}</strong> às <strong>${uiState.selectedBooking.time}</strong>.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button
+                  onclick="showBanner('Lembrete Ativado', 'Lembrete registrado para ${formattedDate} às ${uiState.selectedBooking.time} na Melo Odontologia.');"
+                  class="btn-secondary flex-1 text-xs sm:text-sm">
+                  🔔 Adicionar ao Lembrete
+                </button>
+                <button
+                  onclick="uiState.patientTab = 'home'; render();"
+                  class="btn-primary flex-1 text-xs sm:text-sm">
+                  Voltar ao Início
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function confirmBookingStep() {
+      const proc = uiState.procedures.find(p => p.id === uiState.selectedBooking.procedureId) || uiState.procedures[0];
+      const prof = uiState.professionals.find(p => p.id === uiState.selectedBooking.professionalId) || uiState.professionals[0];
+      const monthCode = uiState.monthIndex === 0 ? '05' : '06';
+      const dateStr = `${String(uiState.selectedBooking.day).padStart(2, '0')}/${monthCode}/2026`;
+
+      uiState.appointments.unshift({
+        id: 'c-' + Date.now(),
+        patientName: uiState.patient.name,
+        professionalName: prof.name,
+        cro: prof.cro,
+        procedure: proc.title,
+        duration: proc.duration,
+        date: dateStr,
+        time: uiState.selectedBooking.time,
+        status: 'Próxima',
+        notes: uiState.comfortNote
+      });
+
+      uiState.bookingStep = 6;
+      render();
+    }
+
+    // =========================================================================
+    // CHAT DE SUPORTE / PRÉ-CONSULTA, PERFIL E INFORMAÇÕES DA CLÍNICA
+    // =========================================================================
+    function renderPatientChat() {
+      return `
+        <div class="space-y-3">
+          <div class="ui-card p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[#1B6B32] text-white font-bold flex items-center justify-center">M</div>
+              <div>
+                <h1 class="text-sm font-bold text-[#1E2420]">${uiState.clinic.dentistName} • ${uiState.clinic.name}</h1>
+                <p class="text-[11px] font-semibold text-[#5EB546]">● Tire dúvidas antes da consulta</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-card p-4 bg-[#F7FAF7] space-y-3 max-h-80 overflow-y-auto">
+            ${uiState.messages.map(msg => `
+              <div class="flex flex-col ${msg.sender === 'patient' ? 'items-end' : 'items-start'}">
+                <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+                  msg.sender === 'patient'
+                    ? 'bg-[#1B6B32] text-white rounded-br-sm'
+                    : 'bg-white text-[#1E2420] border border-[#DCE3DE] rounded-bl-sm'
+                }">
+                  ${msg.text}
+                </div>
+                <span class="text-[10px] text-[#5A655E] mt-1">${msg.sender === 'patient' ? 'Você' : uiState.clinic.dentistName} • ${msg.time}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="sendPatientMsg(event)" class="flex gap-2">
+            <input type="text" id="p-chat-input" class="field-input text-sm" placeholder="Escreva sua dúvida sobre o atendimento..." required />
+            <button type="submit" class="btn-primary px-4 text-xs sm:text-sm shrink-0">Enviar</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function sendPatientMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('p-chat-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      uiState.messages.push({ sender: 'patient', time, text: txt });
+      input.value = '';
+      render();
+    }
+
+    function renderPatientProfile() {
+      const historyList = uiState.appointments.filter(a => a.patientName === uiState.patient.name);
+
+      return `
+        <div class="space-y-4">
+          <div class="ui-card p-5 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#1B6B32] text-white font-bold text-lg flex items-center justify-center shrink-0">
+              ${uiState.patient.name[0]}
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold text-[#1E2420]">${uiState.patient.name}</h1>
+              <p class="text-xs text-[#5A655E]">${uiState.patient.email} • ${uiState.patient.phone}</p>
+            </div>
+          </div>
+
+          <div class="ui-card p-4 space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#1B6B32]">Preferência de Conforto na Consulta</label>
+            <input
+              type="text"
+              class="field-input text-xs sm:text-sm"
+              value="${uiState.comfortNote}"
+              onchange="uiState.comfortNote = this.value; showBanner('Preferência Salva', 'Sua observação de conforto foi atualizada.');"
+            />
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="text-sm font-bold text-[#1E2420]">Histórico de Consultas (${historyList.length})</h2>
+            ${historyList.map(h => `
+              <div class="ui-card p-4 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <div>
+                  <p class="font-bold text-[#1E2420]">${h.procedure}</p>
+                  <p class="text-xs text-[#5A655E]">${h.date} às ${h.time} • ${h.professionalName}</p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                  h.status === 'Próxima' ? 'bg-[#EAF6EC] text-[#1B6B32]' : 'bg-[#F4F5F4] text-[#5A655E]'
+                }">
+                  ${h.status}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClinicCareInfo() {
+      return `
+        <div class="space-y-4">
+          <button onclick="uiState.patientTab = 'home'; render();" class="text-xs font-bold text-[#1B6B32] hover:underline">
+            ← Voltar ao início
+          </button>
+
+          <div class="ui-card p-5 space-y-3">
+            ${renderBrandLogo('header', 'h-9')}
+            <h1 class="text-lg font-bold text-[#1E2420]">Sobre a ${uiState.clinic.name}</h1>
+            <p class="text-xs sm:text-sm text-[#5A655E] leading-relaxed">
+              Um espaço pensado para tornar o cuidado odontológico simples, claro e acolhedor — desde a primeira avaliação até o acompanhamento preventivo.
+            </p>
+            <div class="bg-[#F4F5F4] p-3.5 rounded-xl text-xs space-y-1 text-[#1E2420]">
+              <p><strong>Responsável:</strong> ${uiState.clinic.dentistName} (${uiState.clinic.cro})</p>
+              <p><strong>Endereço:</strong> ${uiState.clinic.address}</p>
+              <p><strong>Funcionamento:</strong> ${uiState.clinic.hours}</p>
+              <p><strong>Contato direto:</strong> ${uiState.clinic.phone}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // EXPERIÊNCIA DO DENTISTA / CONSULTÓRIO
+    // =========================================================================
+    function renderDentistRegisterScreen() {
+      return `
+        <div class="max-w-lg mx-auto space-y-4">
+          <button onclick="uiState.screen = 'role-select'; render();" class="text-xs font-bold text-[#1B6B32] hover:underline">
+            ← Voltar à escolha de perfil
+          </button>
+
+          <div class="ui-card p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">Acesso do Profissional</span>
+              <h1 class="text-xl font-bold text-[#1E2420] mt-0.5">Painel da Melo Odontologia</h1>
+              <p class="text-xs text-[#5A655E] mt-1">Confirme ou ajuste os dados do consultório para abrir a gestão diária.</p>
+            </div>
+
+            <form onsubmit="submitDentistRegister(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-[#1E2420] mb-1">Nome do Profissional</label>
+                <input type="text" id="d-name" class="field-input" value="${uiState.clinic.dentistName}" required />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Registro CRO</label>
+                  <input type="text" id="d-cro" class="field-input" value="${uiState.clinic.cro}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Nome do Consultório</label>
+                  <input type="text" id="d-clinic" class="field-input" value="${uiState.clinic.name}" required />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-[#1E2420] mb-1">Especialidades</label>
+                <input type="text" id="d-spec" class="field-input" value="${uiState.clinic.specialty}" required />
+              </div>
+
+              <button type="submit" class="btn-primary w-full text-sm mt-2">
+                Entrar no Painel Clínico
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitDentistRegister(e) {
+      e.preventDefault();
+      uiState.clinic.dentistName = document.getElementById('d-name').value.trim();
+      uiState.clinic.cro = document.getElementById('d-cro').value.trim();
+      uiState.clinic.name = document.getElementById('d-clinic').value.trim();
+      uiState.clinic.specialty = document.getElementById('d-spec').value.trim();
+      uiState.professionals[0].name = uiState.clinic.dentistName;
+      uiState.professionals[0].cro = uiState.clinic.cro;
+      uiState.screen = 'dentist-app';
+      uiState.dentistTab = 'dashboard';
+      showBanner('Painel Clínico', `Bem-vindo, ${uiState.clinic.dentistName} (${uiState.clinic.cro}).`);
+      render();
+    }
+
+    function renderDentistBottomBar() {
+      const tabs = [
+        { id: 'dashboard', label: 'Resumo', icon: '◫' },
+        { id: 'agenda', label: 'Agenda', icon: '◷' },
+        { id: 'patients', label: 'Pacientes', icon: '👥' },
+        { id: 'reports', label: 'Relatórios', icon: '📄' },
+        { id: 'profile', label: 'Perfil', icon: '🩺' }
+      ];
+
+      return `
+        <div class="bg-white border-t border-[#DCE3DE] px-1.5 py-1.5 grid grid-cols-5 gap-1">
+          ${tabs.map(t => {
+            const active = uiState.dentistTab === t.id;
+            return `
+              <button
+                onclick="uiState.dentistTab = '${t.id}'; uiState.dentistModal = null; if('${t.id}'!=='profile') uiState.editingDentistProfile = false; render();"
+                class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
+                  active ? 'bg-[#EAF6EC] text-[#1B6B32] font-bold' : 'text-[#5A655E] hover:text-[#1E2420] font-medium'
+                }">
+                <span class="text-sm leading-none">${t.icon}</span>
+                <span class="text-[10.5px] sm:text-[11px]">${t.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderDentistAppScreen() {
+      if (uiState.dentistModal) {
+        return renderDentistModalForm();
+      }
+      switch (uiState.dentistTab) {
+        case 'dashboard': return renderDentistDashboard();
+        case 'agenda': return renderDentistAgenda();
+        case 'patients': return renderDentistPatients();
+        case 'reports': return renderDentistReports();
+        case 'profile': return renderDentistProfile();
+        default: return renderDentistDashboard();
+      }
+    }
+
+    function renderDentistDashboard() {
+      const proximas = uiState.appointments.filter(a => a.status === 'Próxima').length;
+      const concluidas = uiState.appointments.filter(a => a.status === 'Concluída').length;
+      const atendimentosMes = uiState.appointments.length + 19; // Base mensal + consultas registradas
+      const kpiCols = uiState.viewportMode === 'desktop' ? 'sm:grid-cols-4' : 'grid-cols-2';
+
+      return `
+        <div class="space-y-4">
+          <div class="ui-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">${uiState.clinic.cro} • ${uiState.clinic.name}</span>
+              <h1 class="text-lg sm:text-xl font-bold text-[#1E2420]">Visão Geral do Consultório</h1>
+              <p class="text-xs text-[#5A655E]">${uiState.clinic.dentistName} — acompanhamento rápido de pacientes e atendimentos.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button
+                onclick="uiState.dentistTab = 'profile'; uiState.editingDentistProfile = false; render();"
+                class="btn-secondary px-3.5 text-xs sm:text-sm">
+                Meu Perfil
+              </button>
+              <button
+                onclick="uiState.dentistModal = 'add-appointment'; render();"
+                class="btn-primary px-4 text-xs sm:text-sm">
+                + Nova Consulta
+              </button>
+            </div>
+          </div>
+
+          <div class="grid ${kpiCols} gap-3">
+            <div class="ui-card p-4 border-t-4 border-t-[#5EB546]">
+              <span class="text-[11px] font-semibold text-[#5A655E]">Atendimentos / Mês</span>
+              <p class="text-2xl font-bold text-[#1B6B32] mt-0.5">${atendimentosMes}</p>
+              <span class="text-[11px] text-[#5EB546] font-semibold">No mês atual</span>
+            </div>
+
+            <div class="ui-card p-4 border-t-4 border-t-[#1B6B32]">
+              <span class="text-[11px] font-semibold text-[#5A655E]">Pacientes</span>
+              <p class="text-2xl font-bold text-[#1E2420] mt-0.5">${uiState.patients.length}</p>
+              <span class="text-[11px] text-[#1B6B32] font-medium">Cadastrados</span>
+            </div>
+
+            <div class="ui-card p-4 border-t-4 border-t-[#5EB546]">
+              <span class="text-[11px] font-semibold text-[#5A655E]">Próximas</span>
+              <p class="text-2xl font-bold text-[#1E2420] mt-0.5">${proximas}</p>
+              <span class="text-[11px] text-[#5EB546] font-semibold">Na agenda</span>
+            </div>
+
+            <div class="ui-card p-4 border-t-4 border-t-[#1B6B32]">
+              <span class="text-[11px] font-semibold text-[#5A655E]">Concluídas</span>
+              <p class="text-2xl font-bold text-[#1E2420] mt-0.5">${concluidas}</p>
+              <span class="text-[11px] text-[#5A655E]">Realizadas</span>
+            </div>
+          </div>
+
+          <div class="ui-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[#1E2420]">Próximos Atendimentos</h2>
+              <button onclick="uiState.dentistTab = 'agenda'; render();" class="text-xs font-bold text-[#1B6B32] hover:underline">
+                Ver agenda completa →
+              </button>
+            </div>
+            <div class="space-y-2.5">
+              ${uiState.appointments.filter(a => a.status === 'Próxima').slice(0, 3).map(app => `
+                <div class="p-3.5 rounded-xl bg-[#F4F5F4] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div>
+                    <strong class="text-sm text-[#1E2420]">${app.patientName}</strong>
+                    <span class="text-[#5A655E]"> • ${app.procedure} (${app.duration})</span>
+                  </div>
+                  <span class="font-mono font-bold text-[#1B6B32] bg-white px-2.5 py-1 rounded-lg border border-[#DCE3DE] self-start sm:self-auto">
+                    ${app.date} • ${app.time}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDentistAgenda() {
+      const list = uiState.appointments.filter(a =>
+        uiState.agendaFilter === 'Todas' ? true : a.status === uiState.agendaFilter
+      );
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-lg font-bold text-[#1E2420]">Agenda de Consultas</h1>
+            <button onclick="uiState.dentistModal = 'add-appointment'; render();" class="btn-primary px-4 text-xs">
+              + Agendar
+            </button>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${['Todas', 'Próxima', 'Concluída'].map(f => `
+              <button
+                onclick="uiState.agendaFilter = '${f}'; render();"
+                class="min-h-[38px] px-3.5 rounded-xl text-xs font-bold shrink-0 ${
+                  uiState.agendaFilter === f ? 'bg-[#1B6B32] text-white' : 'bg-white border border-[#DCE3DE] text-[#1E2420]'
+                }">
+                ${f === 'Próxima' ? 'Próximas' : f === 'Concluída' ? 'Concluídas' : 'Todas'}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2.5">
+            ${list.map(app => `
+              <div class="ui-card p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-[#EAF6EC] text-[#1B6B32] px-2.5 py-1 rounded-lg">
+                    ${app.date} às ${app.time} (${app.duration})
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                    app.status === 'Próxima' ? 'bg-[#5EB546] text-white' : 'bg-[#F4F5F4] text-[#5A655E]'
+                  }">${app.status}</span>
+                </div>
+                <p class="text-sm font-bold text-[#1E2420]">${app.patientName}</p>
+                <p class="text-xs font-semibold text-[#1B6B32]">${app.procedure}</p>
+                <p class="text-xs text-[#5A655E]">Observação: ${app.notes}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDentistPatients() {
+      const filtered = uiState.patients.filter(p =>
+        p.name.toLowerCase().includes(uiState.patientSearch.toLowerCase()) ||
+        p.allergies.toLowerCase().includes(uiState.patientSearch.toLowerCase())
+      );
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-lg font-bold text-[#1E2420]">Pacientes & Cuidados Clínicos</h1>
+            <button onclick="uiState.dentistModal = 'add-patient'; render();" class="btn-primary px-4 text-xs">
+              + Novo Paciente
+            </button>
+          </div>
+
+          <input
+            type="text"
+            class="field-input text-sm"
+            placeholder="Buscar paciente por nome ou alergia..."
+            value="${uiState.patientSearch}"
+            oninput="uiState.patientSearch = this.value; render();"
+          />
+
+          <div class="space-y-3">
+            ${filtered.map(pat => `
+              <div class="ui-card p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-bold text-[#1E2420]">${pat.name}</h2>
+                    <p class="text-xs text-[#5A655E]">${pat.phone} • Nasc.: ${pat.birthDate}</p>
+                  </div>
+                  <span class="text-[11px] font-bold bg-[#EAF6EC] text-[#1B6B32] px-2.5 py-1 rounded-full">
+                    ${pat.allergies}
+                  </span>
+                </div>
+                <p class="text-xs text-[#1E2420] bg-[#F4F5F4] p-2.5 rounded-xl">
+                  <strong>Observações clínicas:</strong> ${pat.notes}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDentistReports() {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-lg font-bold text-[#1E2420]">Relatórios de Atendimento</h1>
+            <button onclick="uiState.dentistModal = 'add-report'; render();" class="btn-primary px-4 text-xs">
+              + Novo Relatório
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${uiState.reports.map(rep => `
+              <div class="ui-card p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm font-bold text-[#1E2420]">${rep.title}</h2>
+                  <span class="font-mono text-[11px] font-semibold text-[#1B6B32] bg-[#EAF6EC] px-2 py-0.5 rounded">
+                    ${rep.date}
+                  </span>
+                </div>
+                <p class="text-xs font-semibold text-[#1B6B32]">Paciente: ${rep.patientName}</p>
+                <p class="text-xs sm:text-sm text-[#5A655E] leading-relaxed pt-1">${rep.summary}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDentistProfile() {
+      const c = uiState.clinic;
+      const grid2 = uiState.viewportMode === 'desktop' ? 'sm:grid-cols-2' : 'grid-cols-1';
+
+      if (uiState.editingDentistProfile) {
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B6B32]">Perfil do Profissional</span>
+                <h1 class="text-lg font-bold text-[#1E2420]">Editar Dados Profissionais</h1>
+              </div>
+              <button
+                onclick="uiState.editingDentistProfile = false; render();"
+                class="btn-secondary px-3.5 text-xs">
+                Cancelar
+              </button>
+            </div>
+
+            <form onsubmit="saveDentistProfile(event)" class="ui-card p-5 space-y-3.5">
+              <div class="grid ${grid2} gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Nome Completo</label>
+                  <input type="text" id="prof-fullname" class="field-input" value="${c.fullName}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Nome de Exibição / Atendimento</label>
+                  <input type="text" id="prof-display" class="field-input" value="${c.dentistName}" required />
+                </div>
+              </div>
+
+              <div class="grid ${grid2} gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Registro CRO</label>
+                  <input type="text" id="prof-cro" class="field-input" value="${c.cro}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Duração Padrão da Consulta</label>
+                  <select id="prof-duration" class="field-input">
+                    <option value="20 min" ${c.defaultDuration === '20 min' ? 'selected' : ''}>20 min</option>
+                    <option value="30 min" ${c.defaultDuration === '30 min' ? 'selected' : ''}>30 min</option>
+                    <option value="45 min" ${c.defaultDuration === '45 min' ? 'selected' : ''}>45 min</option>
+                    <option value="60 min" ${c.defaultDuration === '60 min' ? 'selected' : ''}>60 min</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-[#1E2420] mb-1">Especialidade(s)</label>
+                <input type="text" id="prof-specialty" class="field-input" value="${c.specialty}" required />
+              </div>
+
+              <div class="grid ${grid2} gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Nome do Consultório</label>
+                  <input type="text" id="prof-clinic" class="field-input" value="${c.name}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Endereço do Consultório</label>
+                  <input type="text" id="prof-address" class="field-input" value="${c.address}" required />
+                </div>
+              </div>
+
+              <div class="grid ${grid2} gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">Telefone / Contato</label>
+                  <input type="tel" id="prof-phone" class="field-input" value="${c.phone}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#1E2420] mb-1">E-mail</label>
+                  <input type="email" id="prof-email" class="field-input" value="${c.email}" required />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-[#1E2420] mb-1">Horário de Atendimento</label>
+                <input type="text" id="prof-hours" class="field-input" value="${c.hours}" required />
+              </div>
+
+              <button type="submit" class="btn-primary w-full text-sm mt-1">
+                Salvar Alterações do Perfil
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          <div class="ui-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-[#1B6B32] text-white font-bold text-xl flex items-center justify-center shrink-0">
+                ${c.fullName.split(' ').map(n => n[0]).slice(0, 2).join('')}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 class="text-base sm:text-lg font-bold text-[#1E2420]">${c.fullName}</h1>
+                  <span class="font-mono text-xs font-bold text-[#1B6B32] bg-[#EAF6EC] px-2.5 py-0.5 rounded-lg border border-[#C6DEC9]">
+                    ${c.cro}
+                  </span>
+                </div>
+                <p class="text-xs font-semibold text-[#1B6B32] mt-0.5">${c.dentistName} • ${c.specialty}</p>
+              </div>
+            </div>
+
+            <button
+              onclick="uiState.editingDentistProfile = true; render();"
+              class="btn-primary px-4 text-xs sm:text-sm shrink-0">
+              ✎ Editar Dados
+            </button>
+          </div>
+
+          <div class="grid ${grid2} gap-3">
+            <div class="ui-card p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Nome Completo</span>
+              <p class="text-sm font-bold text-[#1E2420]">${c.fullName}</p>
+            </div>
+
+            <div class="ui-card p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Registro Profissional (CRO)</span>
+              <p class="text-sm font-mono font-bold text-[#1B6B32]">${c.cro}</p>
+            </div>
+
+            <div class="ui-card p-4 space-y-1 ${grid2.includes('sm:') ? 'sm:col-span-2' : ''}">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Especialidade(s)</span>
+              <p class="text-sm font-semibold text-[#1E2420]">${c.specialty}</p>
+            </div>
+
+            <div class="ui-card p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Consultório</span>
+              <p class="text-sm font-bold text-[#1B6B32]">${c.name}</p>
+              <p class="text-xs text-[#5A655E]">${c.address}</p>
+            </div>
+
+            <div class="ui-card p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Contato & E-mail</span>
+              <p class="text-sm font-semibold text-[#1E2420]">${c.phone}</p>
+              <p class="text-xs text-[#5A655E]">${c.email}</p>
+            </div>
+
+            <div class="ui-card p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Horário de Atendimento</span>
+              <p class="text-sm font-semibold text-[#1E2420]">${c.hours}</p>
+            </div>
+
+            <div class="ui-card p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5A655E]">Duração Padrão da Consulta</span>
+              <p class="text-sm font-mono font-bold text-[#1B6B32]">${c.defaultDuration}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveDentistProfile(e) {
+      e.preventDefault();
+      const c = uiState.clinic;
+      c.fullName = document.getElementById('prof-fullname').value.trim();
+      c.dentistName = document.getElementById('prof-display').value.trim();
+      c.cro = document.getElementById('prof-cro').value.trim();
+      c.defaultDuration = document.getElementById('prof-duration').value;
+      c.specialty = document.getElementById('prof-specialty').value.trim();
+      c.name = document.getElementById('prof-clinic').value.trim();
+      c.address = document.getElementById('prof-address').value.trim();
+      c.phone = document.getElementById('prof-phone').value.trim();
+      c.email = document.getElementById('prof-email').value.trim();
+      c.hours = document.getElementById('prof-hours').value.trim();
+
+      uiState.professionals[0].name = c.dentistName;
+      uiState.professionals[0].cro = c.cro;
+      uiState.editingDentistProfile = false;
+      showBanner('Perfil Atualizado', 'Seus dados cadastrais e profissionais foram salvos.');
+      render();
+    }
+
+    function renderDentistModalForm() {
+      if (uiState.dentistModal === 'add-patient') {
+        return `
+          <div class="ui-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h1 class="text-base font-bold text-[#1E2420]">Cadastrar Novo Paciente</h1>
+              <button onclick="uiState.dentistModal = null; render();" class="text-xs font-bold text-[#5A655E]">Cancelar</button>
+            </div>
+            <form onsubmit="saveNewPatient(event)" class="space-y-3">
+              <input type="text" id="m-p-name" class="field-input" placeholder="Nome completo" required />
+              <input type="tel" id="m-p-phone" class="field-input" placeholder="Telefone / WhatsApp" required />
+              <input type="text" id="m-p-birth" class="field-input" placeholder="Data de nascimento (DD/MM/AAAA)" required />
+              <input type="text" id="m-p-allergy" class="field-input" placeholder="Alergias ou restrições (ex.: Sem alergia)" required />
+              <textarea id="m-p-notes" rows="2" class="field-input" placeholder="Observações clínicas e preferências..."></textarea>
+              <button type="submit" class="btn-primary w-full text-sm">Salvar Paciente</button>
+            </form>
+          </div>
+        `;
+      }
+
+      if (uiState.dentistModal === 'add-appointment') {
+        return `
+          <div class="ui-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h1 class="text-base font-bold text-[#1E2420]">Agendar Consulta na Clínica</h1>
+              <button onclick="uiState.dentistModal = null; render();" class="text-xs font-bold text-[#5A655E]">Cancelar</button>
+            </div>
+            <form onsubmit="saveNewAppointment(event)" class="space-y-3">
+              <select id="m-a-patient" class="field-input">
+                ${uiState.patients.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}
+              </select>
+              <select id="m-a-proc" class="field-input">
+                ${uiState.procedures.map(pr => `<option value="${pr.title}|${pr.duration}">${pr.title} (${pr.duration})</option>`).join('')}
+              </select>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="text" id="m-a-date" class="field-input" value="21/05/2026" required />
+                <input type="text" id="m-a-time" class="field-input" value="10:30" required />
+              </div>
+              <textarea id="m-a-notes" rows="2" class="field-input" placeholder="Observações do atendimento..."></textarea>
+              <button type="submit" class="btn-primary w-full text-sm">Confirmar na Agenda</button>
+            </form>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="ui-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h1 class="text-base font-bold text-[#1E2420]">Novo Relatório de Atendimento</h1>
+            <button onclick="uiState.dentistModal = null; render();" class="text-xs font-bold text-[#5A655E]">Cancelar</button>
+          </div>
+          <form onsubmit="saveNewReport(event)" class="space-y-3">
+            <select id="m-r-patient" class="field-input">
+              ${uiState.patients.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}
+            </select>
+            <input type="text" id="m-r-title" class="field-input" placeholder="Título (ex.: Profilaxia & Orientação)" required />
+            <textarea id="m-r-summary" rows="3" class="field-input" placeholder="Resumo clínico do procedimento e recomendações..." required></textarea>
+            <button type="submit" class="btn-primary w-full text-sm">Salvar Relatório</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveNewPatient(e) {
+      e.preventDefault();
+      uiState.patients.unshift({
+        id: 'pat-' + Date.now(),
+        name: document.getElementById('m-p-name').value.trim(),
+        phone: document.getElementById('m-p-phone').value.trim(),
+        email: 'contato@meloodontologia.com.br',
+        birthDate: document.getElementById('m-p-birth').value.trim(),
+        allergies: document.getElementById('m-p-allergy').value.trim(),
+        notes: document.getElementById('m-p-notes').value.trim() || 'Sem observações adicionais.'
+      });
+      uiState.dentistModal = null;
+      showBanner('Paciente Cadastrado', 'Novo paciente adicionado à lista da clínica.');
+      render();
+    }
+
+    function saveNewAppointment(e) {
+      e.preventDefault();
+      const [procTitle, procDuration] = document.getElementById('m-a-proc').value.split('|');
+      uiState.appointments.unshift({
+        id: 'c-' + Date.now(),
+        patientName: document.getElementById('m-a-patient').value,
+        professionalName: uiState.clinic.dentistName,
+        cro: uiState.clinic.cro,
+        procedure: procTitle,
+        duration: procDuration,
+        date: document.getElementById('m-a-date').value.trim(),
+        time: document.getElementById('m-a-time').value.trim(),
+        status: 'Próxima',
+        notes: document.getElementById('m-a-notes').value.trim() || 'Agendado pelo consultório.'
+      });
+      uiState.dentistModal = null;
+      uiState.dentistTab = 'agenda';
+      showBanner('Consulta Agendada', 'Novo horário inserido na agenda.');
+      render();
+    }
+
+    function saveNewReport(e) {
+      e.preventDefault();
+      uiState.reports.unshift({
+        id: 'rep-' + Date.now(),
+        patientName: document.getElementById('m-r-patient').value,
+        title: document.getElementById('m-r-title').value.trim(),
+        date: '15/05/2026',
+        summary: document.getElementById('m-r-summary').value.trim()
+      });
+      uiState.dentistModal = null;
+      showBanner('Relatório Salvo', 'Registro adicionado ao histórico de atendimentos.');
+      render();
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO PRINCIPAL
+    // =========================================================================
+    function render() {
+      const mainEl = document.getElementById('app-main');
+      const bottomBarEl = document.getElementById('bottom-bar-container');
+
+      mainEl.classList.remove('screen-anim');
+      void mainEl.offsetWidth;
+      mainEl.classList.add('screen-anim');
+
+      bottomBarEl.innerHTML = '';
+
+      switch (uiState.screen) {
+        case 'role-select':
+          mainEl.innerHTML = renderRoleSelectScreen();
+          break;
+        case 'patient-register':
+          mainEl.innerHTML = renderPatientRegisterScreen();
+          break;
+        case 'patient-app':
+          mainEl.innerHTML = renderPatientAppScreen();
+          bottomBarEl.innerHTML = renderPatientBottomBar();
+          break;
+        case 'dentist-register':
+          mainEl.innerHTML = renderDentistRegisterScreen();
+          break;
+        case 'dentist-app':
+          mainEl.innerHTML = renderDentistAppScreen();
+          bottomBarEl.innerHTML = renderDentistBottomBar();
+          break;
+      }
+
+      renderChrome();
+    }
+
+    window.onload = function () {
+      setViewportMode('mobile');
+    };
+  </script>
+</body>
+</html>
