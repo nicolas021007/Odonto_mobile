@@ -26,6 +26,11 @@ services:
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://banco:5432/melo_odontologia}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-melo}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-troque_esta_senha_local}
+      # Seed de demonstração (opcional): só cria usuários se AMBAS as senhas estiverem definidas.
+      MELO_DEMO_EMAIL_DENTISTA: ${MELO_DEMO_EMAIL_DENTISTA:-}
+      MELO_DEMO_SENHA_DENTISTA: ${MELO_DEMO_SENHA_DENTISTA:-}
+      MELO_DEMO_EMAIL_PACIENTE: ${MELO_DEMO_EMAIL_PACIENTE:-}
+      MELO_DEMO_SENHA_PACIENTE: ${MELO_DEMO_SENHA_PACIENTE:-}
     ports:
       - "8080:8080"
     depends_on:

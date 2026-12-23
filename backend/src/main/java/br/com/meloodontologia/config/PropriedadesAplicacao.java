@@ -33,6 +33,8 @@ public class PropriedadesAplicacao {
 
     public static class Seguranca {
         private boolean cookieSeguro = false;
+        private String nomeCookie = "melo_sessao";
+        private long expiracaoSessaoMinutos = 480;
 
         public boolean isCookieSeguro() {
             return cookieSeguro;
@@ -40,6 +42,22 @@ public class PropriedadesAplicacao {
 
         public void setCookieSeguro(boolean cookieSeguro) {
             this.cookieSeguro = cookieSeguro;
+        }
+
+        public String getNomeCookie() {
+            return nomeCookie;
+        }
+
+        public void setNomeCookie(String nomeCookie) {
+            this.nomeCookie = nomeCookie;
+        }
+
+        public long getExpiracaoSessaoMinutos() {
+            return expiracaoSessaoMinutos;
+        }
+
+        public void setExpiracaoSessaoMinutos(long expiracaoSessaoMinutos) {
+            this.expiracaoSessaoMinutos = expiracaoSessaoMinutos;
         }
     }
 }
