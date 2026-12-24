@@ -8,7 +8,7 @@ import type { PerfilUsuario } from '../types/usuario';
 
 type Props = {
   perfil: PerfilUsuario;
-  titulo: string;
+  titulo?: string;
   children: ReactNode;
 };
 
@@ -43,6 +43,10 @@ export function RotaProtegida({ perfil, titulo, children }: Props) {
       mostrarToast('Não foi possível encerrar a sessão.', 'erro');
     }
   };
+
+  if (!titulo) {
+    return <>{children}</>;
+  }
 
   return (
     <main className="flex min-h-screen flex-col bg-fundo pb-[env(safe-area-inset-bottom)]">
