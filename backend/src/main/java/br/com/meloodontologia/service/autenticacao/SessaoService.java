@@ -15,6 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.Clock;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.Base64;
@@ -29,17 +30,20 @@ public class SessaoService {
 
     private final SessaoUsuarioRepository sessaoRepository;
     private final PropriedadesAplicacao propriedades;
+    private final Clock relogio;
 
-    public SessaoService(SessaoUsuarioRepository sessaoRepository, PropriedadesAplicacao propriedades) {
+    public SessaoService(SessaoUsuarioRepository sessaoRepository, PropriedadesAplicacao propriedades,
+                         Clock relogio) {
         this.sessaoRepository = sessaoRepository;
         this.propriedades = propriedades;
+        this.relogio = relogio;
     }
 
     public void criarSessao(Usuario usuario, HttpServletResponse resposta) {
         byte[] bytes = new byte[32];
         GERADOR.nextBytes(bytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        OffsetDateTime agora = OffsetDateTime.now();
+        OffsetDateTime agora = OffsetDateTime.now(relogio);
         long minutos = propriedades.getSeguranca().getExpiracaoSessaoMinutos();
 
         SessaoUsuario sessao = new SessaoUsuario(
@@ -71,7 +75,7 @@ public class SessaoService {
             return Optional.empty();
         }
         return sessaoRepository.findByTokenHash(hashSha256(token))
-            .filter(sessao -> sessao.estaAtiva(OffsetDateTime.now()))
+            .filter(sessao -> sessao.estaAtiva(OffsetDateTime.now(relogio)))
             .map(SessaoUsuario::getUsuario)
             .filter(Usuario::isAtivo);
     }
@@ -81,7 +85,7 @@ public class SessaoService {
         if (token != null) {
             sessaoRepository.findByTokenHash(hashSha256(token))
                 .ifPresent(sessao -> {
-                    sessao.invalidar(OffsetDateTime.now());
+                    sessao.invalidar(OffsetDateTime.now(relogio));
                     sessaoRepository.save(sessao);
                 });
         }

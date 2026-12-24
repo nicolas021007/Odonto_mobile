@@ -73,8 +73,77 @@
     min-height: 100vh;
   }
 
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :focus-visible {
     outline: 2px solid theme('colors.institucional');
     outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: theme('fontFamily.titulo');
+  }
+}
+
+@layer components {
+  .ui-card {
+    @apply rounded-[1.125rem] border border-borda bg-superficie shadow-cartao;
+  }
+
+  .btn-primary {
+    @apply flex min-h-[46px] items-center justify-center gap-2 rounded-[0.875rem] bg-institucional px-4 text-sm font-semibold text-white shadow-botaoPrimario transition hover:bg-institucionalEscuro active:scale-[0.985] disabled:opacity-60;
+  }
+
+  .btn-accent {
+    @apply flex min-h-[46px] items-center justify-center gap-2 rounded-[0.875rem] bg-confirmacao px-4 text-sm font-bold text-white shadow-botaoDestaque transition hover:bg-[#4EA038] active:scale-[0.985] disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply flex min-h-[44px] items-center justify-center gap-2 rounded-[0.875rem] border-[1.5px] border-[#C6D3C9] bg-superficie px-4 text-sm font-semibold text-institucional transition hover:border-institucional hover:bg-suave disabled:opacity-60;
+  }
+
+  .field-input {
+    @apply min-h-[46px] w-full rounded-[0.8rem] border-[1.5px] border-[#D2DBD4] bg-superficie px-3.5 py-2.5 text-sm text-tinta placeholder:text-textoSuave/70 transition focus:border-institucional focus:outline-none focus:ring-[3px] focus:ring-institucional/15;
+  }
+
+  .day-busy {
+    @apply cursor-not-allowed border border-[#D9DFDB] text-[11px] text-[#8A968E];
+    background: repeating-linear-gradient(
+      -45deg,
+      #f3f4f3,
+      #f3f4f3 5px,
+      #e6e9e7 5px,
+      #e6e9e7 10px
+    );
+  }
+
+  .screen-anim {
+    animation: fadeSlideUp 0.22s ease-out;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-anim,
+  .btn-primary,
+  .btn-accent,
+  .btn-secondary {
+    animation: none;
+    transition: none;
   }
 }

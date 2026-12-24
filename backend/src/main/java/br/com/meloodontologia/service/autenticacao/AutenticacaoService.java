@@ -86,6 +86,16 @@ public class AutenticacaoService {
         return usuarioMapper.paraResponse(usuario);
     }
 
+    public UUID idDoUsuarioAtual() {
+        Authentication autenticacao = SecurityContextHolder.getContext().getAuthentication();
+        if (autenticacao == null || !autenticacao.isAuthenticated()) {
+            throw new AutenticacaoInvalidaException();
+        }
+        return usuarioRepository.findByEmail(autenticacao.getName())
+            .orElseThrow(AutenticacaoInvalidaException::new)
+            .getId();
+    }
+
     /** Usado pelo seed de demonstração apenas no perfil dev. */
     public void cadastrarUsuarioDemo(String email, String senha, PerfilUsuario perfil) {
         String emailNormalizado = normalizarEmail(email);

@@ -19,4 +19,5 @@ COPY --from=build /app/target/*.jar app.jar
 
 USER app
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENV TZ=America/Maceio
+ENTRYPOINT ["java", "-Duser.timezone=America/Maceio", "-jar", "app.jar"]
