@@ -2,7 +2,9 @@ services:
   banco:
     image: postgres:16-alpine
     container_name: melo-banco
+    command: ["postgres", "-c", "timezone=America/Maceio"]
     environment:
+      TZ: America/Maceio
       POSTGRES_DB: ${POSTGRES_DB:-melo_odontologia}
       POSTGRES_USER: ${POSTGRES_USER:-melo}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque_esta_senha_local}
@@ -22,6 +24,7 @@ services:
       dockerfile: Dockerfile
     container_name: melo-api
     environment:
+      TZ: America/Maceio
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://banco:5432/melo_odontologia}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-melo}
