@@ -1,9 +1,12 @@
 package br.com.meloodontologia.domain.paciente;
 
+import br.com.meloodontologia.domain.profissional.Profissional;
 import br.com.meloodontologia.domain.usuario.Usuario;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -50,6 +53,10 @@ public class Paciente {
     @Column(name = "observacoes_clinicas", columnDefinition = "TEXT")
     private String observacoesClinicas;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "criado_por_profissional_id")
+    private Profissional criadoPorProfissional;
+
     @Column(name = "criado_em", nullable = false)
     private OffsetDateTime criadoEm;
 
@@ -95,6 +102,15 @@ public class Paciente {
         this.atualizadoEm = agora;
     }
 
+    public void definirCriador(Profissional profissional) {
+        this.criadoPorProfissional = profissional;
+    }
+
+    public void atualizarObservacoesClinicas(String observacoes, OffsetDateTime agora) {
+        this.observacoesClinicas = observacoes;
+        this.atualizadoEm = agora;
+    }
+
     public UUID getId() {
         return id;
     }
@@ -137,6 +153,10 @@ public class Paciente {
 
     public String getObservacoesClinicas() {
         return observacoesClinicas;
+    }
+
+    public Profissional getCriadoPorProfissional() {
+        return criadoPorProfissional;
     }
 
     public OffsetDateTime getCriadoEm() {

@@ -35,6 +35,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -55,6 +57,9 @@ public class SeedDemoService implements ApplicationRunner {
     private static final UUID PROF_CAMILA = UUID.fromString("33333333-2222-2222-2222-222222222222");
     private static final UUID PROC_AVALIACAO = UUID.fromString("22222222-1111-1111-1111-111111111111");
     private static final UUID PROC_LIMPEZA = UUID.fromString("22222222-2222-2222-2222-222222222222");
+    private static final UUID PROC_ORTODONTIA = UUID.fromString("22222222-3333-3333-3333-333333333333");
+    private static final UUID PROC_ESTETICA = UUID.fromString("22222222-4444-4444-4444-444444444444");
+    private static final String CPF_MARIANA = "222.555.888-14";
 
     private final AutenticacaoService autenticacaoService;
     private final UsuarioRepository usuarioRepository;
@@ -123,12 +128,18 @@ public class SeedDemoService implements ApplicationRunner {
         }
         vincularProfissionais(dentista);
 
+        OffsetDateTime agora = OffsetDateTime.now(relogio);
+        LocalDate hoje = LocalDate.now(relogio.withZone(zona));
+        Profissional camila = profissionalRepository.findById(PROF_CAMILA).orElse(null);
+        criarBloqueiosExemplo(hoje, agora, camila);
+        semearDadosDentista(hoje, agora);
+
         // Idempotente: dados clínicos do usuário demo são criados junto com o usuário demo.
         if (pacienteRepository.existsByUsuarioId(pacienteUsuario.getId())) {
             log.info("Seed clínico de demonstração já existe; nada a criar.");
             return;
         }
-        criarDadosClinicos(pacienteUsuario);
+        criarDadosClinicos(pacienteUsuario, camila);
         log.info("Seed de demonstração processado (sem registrar credenciais em log).");
     }
 
@@ -142,11 +153,10 @@ public class SeedDemoService implements ApplicationRunner {
         });
     }
 
-    private void criarDadosClinicos(Usuario usuario) {
+    private void criarDadosClinicos(Usuario usuario, Profissional camila) {
         OffsetDateTime agora = OffsetDateTime.now(relogio);
-        LocalDate hoje = LocalDate.now(relogio);
+        LocalDate hoje = LocalDate.now(relogio.withZone(zona));
         Profissional melo = profissionalRepository.findById(PROF_MELO).orElse(null);
-        Profissional camila = profissionalRepository.findById(PROF_CAMILA).orElse(null);
         Procedimento avaliacao = procedimentoRepository.findById(PROC_AVALIACAO).orElse(null);
         Procedimento limpeza = procedimentoRepository.findById(PROC_LIMPEZA).orElse(null);
         if (melo == null || camila == null || avaliacao == null || limpeza == null) {
@@ -156,15 +166,18 @@ public class SeedDemoService implements ApplicationRunner {
         Paciente lucas = pacienteRepository.save(new Paciente(
             UUID.randomUUID(), usuario, "Lucas Andrade", "111.444.777-35",
             "(79) 99911-2233", usuario.getEmail(), LocalDate.of(1992, 4, 18),
-            false, "Ambiente calmo e sem música", "Nenhuma alergia conhecida", null, agora));
+            false, "Ambiente calmo e sem música", "Nenhuma alergia conhecida",
+            "Acompanhamento preventivo semestral. Prefere atendimento pela manhã.", agora));
 
-        criarBloqueiosExemplo(hoje, agora, camila);
         criarConsultas(lucas, melo, avaliacao, limpeza, hoje, agora);
         criarMensagens(lucas, agora);
         criarRelatorio(lucas, melo, hoje.minusDays(45), agora);
     }
 
     private void criarBloqueiosExemplo(LocalDate hoje, OffsetDateTime agora, Profissional camila) {
+        if (bloqueioRepository.count() > 0 || camila == null) {
+            return;
+        }
         LocalDate bloqueioGlobal = proximoDiaNaoDomingo(hoje.plusDays(3));
         LocalDate bloqueioCamila = proximoDiaNaoDomingo(hoje.plusDays(8));
         bloqueioRepository.save(new BloqueioAgenda(UUID.randomUUID(), null, bloqueioGlobal,
@@ -223,6 +236,93 @@ public class SeedDemoService implements ApplicationRunner {
             "Avaliação Inicial — Check-up Preventivo", data,
             "Exame clínico e orientação de higiene bucal. Gengivas sem sinais de inflamação; "
                 + "plano de prevenção com profilaxia semestral e acompanhamento da escovação.", agora));
+    }
+
+    /** Dados fictícios de demonstração para o painel do dentista (datas relativas, idempotente). */
+    private void semearDadosDentista(LocalDate hoje, OffsetDateTime agora) {
+        if (pacienteRepository.existsByCpf(CPF_MARIANA)) {
+            return;
+        }
+        Profissional melo = profissionalRepository.findById(PROF_MELO).orElse(null);
+        Procedimento avaliacao = procedimentoRepository.findById(PROC_AVALIACAO).orElse(null);
+        Procedimento limpeza = procedimentoRepository.findById(PROC_LIMPEZA).orElse(null);
+        Procedimento ortodontia = procedimentoRepository.findById(PROC_ORTODONTIA).orElse(null);
+        Procedimento estetica = procedimentoRepository.findById(PROC_ESTETICA).orElse(null);
+        if (melo == null || avaliacao == null || limpeza == null || ortodontia == null || estetica == null) {
+            return;
+        }
+
+        Paciente mariana = criarPacienteDemo("Mariana Costa", CPF_MARIANA, "(79) 99922-3344",
+            LocalDate.of(1988, 7, 12), "Penicilina",
+            "Sensibilidade a anestésico; preferir atendimento pela manhã e explicação detalhada.", melo, agora);
+        Paciente pedro = criarPacienteDemo("Pedro Almeida", "333.666.999-20", "(79) 99933-4455",
+            LocalDate.of(1980, 11, 3), "Sem alergia",
+            "Histórico de bruxismo; orientar uso de placa miorrelaxante e revisão anual.", melo, agora);
+        Paciente juliana = criarPacienteDemo("Juliana Ribeiro", "444.777.111-36", "(79) 99944-5566",
+            LocalDate.of(1995, 2, 24), "Látex",
+            "Prefere consultas no turno da tarde; acompanhamento ortodôntico em andamento.", melo, agora);
+        Paciente rafael = criarPacienteDemo("Rafael Souza", "555.888.222-42", "(79) 99955-6677",
+            LocalDate.of(2001, 9, 9), "Sem alergia",
+            "Profilaxia semestral e reforço de escovação interdental.", melo, agora);
+
+        List<LocalDate> datasPassadas = datasLivres(hoje.minusDays(1), -1, 3);
+        criarConsulta(mariana, melo, limpeza, datasPassadas.get(0), LocalTime.of(9, 0),
+            StatusAgendamento.CONCLUIDA, "Profilaxia realizada sem intercorrências.", agora);
+        criarConsulta(pedro, melo, avaliacao, datasPassadas.get(1), LocalTime.of(10, 30),
+            StatusAgendamento.CONCLUIDA, "Avaliação de bruxismo e orientação de placa.", agora);
+        criarConsulta(juliana, melo, ortodontia, datasPassadas.get(2), LocalTime.of(14, 0),
+            StatusAgendamento.CONCLUIDA, "Ajuste de alinhadores e revisão gengival.", agora);
+
+        // Começa um dia depois da consulta futura do Lucas para não disputar o mesmo horário.
+        List<LocalDate> datasFuturas = datasLivres(proximoDiaDisponivel(hoje).plusDays(1), 1, 3);
+        criarConsulta(mariana, melo, estetica, datasFuturas.get(0), LocalTime.of(10, 30),
+            StatusAgendamento.PROXIMA, "Clareamento com acompanhamento de sensibilidade.", agora);
+        criarConsulta(pedro, melo, limpeza, datasFuturas.get(1), LocalTime.of(14, 0),
+            StatusAgendamento.PROXIMA, "Limpeza e revisão da placa miorrelaxante.", agora);
+        criarConsulta(rafael, melo, avaliacao, datasFuturas.get(2), LocalTime.of(15, 30),
+            StatusAgendamento.PROXIMA, "Check-up preventivo de rotina.", agora);
+
+        relatorioRepository.save(new Relatorio(UUID.randomUUID(), mariana, melo,
+            "Profilaxia & Orientação de Higiene", datasPassadas.get(0),
+            "Remoção de tártaro e polimento. Gengiva sem sinais de inflamação; reforçada escovação "
+                + "com fio dental e controle de sensibilidade.", agora));
+        relatorioRepository.save(new Relatorio(UUID.randomUUID(), pedro, melo,
+            "Avaliação de Bruxismo", datasPassadas.get(1),
+            "Registrado desgaste oclusal leve. Indicada placa miorrelaxante noturna e reavaliação em 90 dias.", agora));
+        relatorioRepository.save(new Relatorio(UUID.randomUUID(), juliana, melo,
+            "Manutenção Ortodôntica", datasPassadas.get(2),
+            "Ajuste de alinhadores concluído, sem desconforto. Orientado uso contínuo e higienização após refeições.", agora));
+    }
+
+    private Paciente criarPacienteDemo(String nome, String cpf, String telefone, LocalDate nascimento,
+                                       String alergias, String observacoes, Profissional melo,
+                                       OffsetDateTime agora) {
+        Paciente paciente = new Paciente(UUID.randomUUID(), null, nome, cpf, telefone,
+            "contato@meloodontologia.com.br", nascimento, false, null, alergias, observacoes, agora);
+        paciente.definirCriador(melo);
+        return pacienteRepository.save(paciente);
+    }
+
+    private void criarConsulta(Paciente paciente, Profissional profissional, Procedimento procedimento,
+                               LocalDate data, LocalTime hora, StatusAgendamento status,
+                               String observacoes, OffsetDateTime agora) {
+        agendamentoRepository.save(new Agendamento(
+            UUID.randomUUID(), paciente, profissional, procedimento,
+            LocalDateTime.of(data, hora).atZone(zona).toOffsetDateTime(),
+            procedimento.getDuracaoMinutos(), status, observacoes, agora));
+    }
+
+    private List<LocalDate> datasLivres(LocalDate inicio, int passo, int quantidade) {
+        List<LocalDate> datas = new ArrayList<>();
+        LocalDate candidato = inicio;
+        while (datas.size() < quantidade) {
+            if (!GradeExpediente.estaFechado(candidato)
+                && !bloqueioRepository.existsByData(candidato)) {
+                datas.add(candidato);
+            }
+            candidato = candidato.plusDays(passo);
+        }
+        return datas;
     }
 
     private boolean senhaValida(String senha) {

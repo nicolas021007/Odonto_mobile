@@ -42,6 +42,18 @@ public class Clinica {
     protected Clinica() {
     }
 
+    public void atualizarDados(String nome, String endereco, String horarioFuncionamento,
+                               String telefone, String email, Integer duracaoPadraoMinutos,
+                               OffsetDateTime agora) {
+        this.nome = nome;
+        this.endereco = endereco;
+        this.horarioFuncionamento = horarioFuncionamento;
+        this.telefone = telefone;
+        this.email = email;
+        this.duracaoPadraoMinutos = duracaoPadraoMinutos;
+        this.atualizadoEm = agora;
+    }
+
     public UUID getId() {
         return id;
     }
