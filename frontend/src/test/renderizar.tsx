@@ -13,6 +13,12 @@ export const USUARIO_PACIENTE: UsuarioStub = {
   perfil: 'PACIENTE',
 };
 
+export const USUARIO_DENTISTA: UsuarioStub = {
+  id: '44444444-2222-2222-2222-222222222222',
+  email: 'dentista@demo.meloodontologia.com',
+  perfil: 'DENTISTA',
+};
+
 export function stubAutenticacao(usuario: UsuarioStub | null = USUARIO_PACIENTE) {
   vi.stubGlobal(
     'fetch',

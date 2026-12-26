@@ -10,6 +10,12 @@ import { ChatPacientePage } from '../pages/paciente/ChatPacientePage';
 import { PerfilPacientePage } from '../pages/paciente/PerfilPacientePage';
 import { ClinicaCuidadosPage } from '../pages/paciente/ClinicaCuidadosPage';
 import { CompletarCadastroPacientePage } from '../pages/paciente/CompletarCadastroPacientePage';
+import { AreaDentistaPage } from '../pages/dentista/AreaDentistaPage';
+import { ResumoDentistaPage } from '../pages/dentista/ResumoDentistaPage';
+import { AgendaDentistaPage } from '../pages/dentista/AgendaDentistaPage';
+import { PacientesDentistaPage } from '../pages/dentista/PacientesDentistaPage';
+import { RelatoriosDentistaPage } from '../pages/dentista/RelatoriosDentistaPage';
+import { PerfilDentistaPage } from '../pages/dentista/PerfilDentistaPage';
 import { RotaProtegida } from './RotaProtegida';
 
 export function Rotas() {
@@ -47,13 +53,17 @@ export function Rotas() {
       <Route
         path="/dentista"
         element={
-          <RotaProtegida perfil="DENTISTA" titulo="Painel da equipe">
-            <p className="text-sm leading-relaxed text-tinta/75">
-              Sessão autenticada. A agenda e a gestão de atendimentos entram na Fase 4.
-            </p>
+          <RotaProtegida perfil="DENTISTA">
+            <AreaDentistaPage />
           </RotaProtegida>
         }
-      />
+      >
+        <Route index element={<ResumoDentistaPage />} />
+        <Route path="agenda" element={<AgendaDentistaPage />} />
+        <Route path="pacientes" element={<PacientesDentistaPage />} />
+        <Route path="relatorios" element={<RelatoriosDentistaPage />} />
+        <Route path="perfil" element={<PerfilDentistaPage />} />
+      </Route>
       <Route path="*" element={<EscolhaPerfilPage />} />
     </Routes>
   );
