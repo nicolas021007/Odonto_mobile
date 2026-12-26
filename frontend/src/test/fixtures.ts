@@ -1,3 +1,4 @@
+import type { AgendamentoDentista, PacienteDentista, PerfilProfissional, RelatorioDentista, ResumoDentista } from '../types/dentista';
 import type { Clinica } from '../types/clinica';
 import type { Disponibilidade } from '../types/disponibilidade';
 import type { Paciente } from '../types/paciente';
@@ -79,6 +80,102 @@ export function proximoDiaUtil(): string {
   }
   return hoje;
 }
+
+export const PERFIL_DENTISTA: PerfilProfissional = {
+  profissionalId: '33333333-1111-1111-1111-111111111111',
+  nome: 'Rafael de Melo',
+  nomeExibicao: 'Dr. Melo',
+  cro: 'CRO-SE 2841',
+  especialidade: 'Clínica Geral e Endodontia',
+  abordagem: 'Atendimento calmo e explicação clara.',
+  clinicaId: '11111111-1111-1111-1111-111111111111',
+  clinicaNome: 'Melo Odontologia',
+  endereco: 'Av. Beira Mar, 1240 — Sala 204 • Aracaju/SE',
+  horarioFuncionamento: 'Seg a Sex: 08h às 18h',
+  telefone: '(79) 99880-2841',
+  email: 'dr.melo@meloodontologia.com.br',
+  duracaoPadraoMinutos: 30,
+};
+
+export const PACIENTES_DENTISTA: PacienteDentista[] = [
+  {
+    id: '55555555-2222-2222-2222-222222222222',
+    nome: 'Mariana Costa',
+    telefone: '(79) 99922-3344',
+    email: 'mariana@exemplo.com',
+    dataNascimento: '1989-09-12',
+    preferenciaConforto: 'Sem música ambiente',
+    alergias: 'Penicilina',
+    observacoesClinicas: 'Prefere atendimento pela manhã.',
+  },
+  {
+    id: '55555555-3333-3333-3333-333333333333',
+    nome: 'Pedro Almeida',
+    telefone: '(79) 99933-4455',
+    email: 'pedro@exemplo.com',
+    dataNascimento: '1995-02-03',
+    preferenciaConforto: null,
+    alergias: 'Sem alergia',
+    observacoesClinicas: 'Sem observações adicionais.',
+  },
+];
+
+const DIA_FUTURO = proximoDiaUtil();
+
+export const AGENDAMENTOS_DENTISTA: AgendamentoDentista[] = [
+  {
+    id: '66666666-1111-1111-1111-111111111111',
+    dataHoraInicio: `${DIA_FUTURO}T10:30:00-03:00`,
+    dataHoraFim: `${DIA_FUTURO}T11:15:00-03:00`,
+    duracaoMinutos: 45,
+    status: 'PROXIMA',
+    observacoes: 'Retorno de avaliação.',
+    pacienteId: PACIENTES_DENTISTA[0].id,
+    pacienteNome: PACIENTES_DENTISTA[0].nome,
+    procedimentoId: PROCEDIMENTOS[1].id,
+    procedimentoTitulo: PROCEDIMENTOS[1].titulo,
+    procedimentoSelo: PROCEDIMENTOS[1].selo,
+    profissionalId: PERFIL_DENTISTA.profissionalId,
+    profissionalNomeExibicao: PERFIL_DENTISTA.nomeExibicao,
+    profissionalCro: PERFIL_DENTISTA.cro,
+  },
+  {
+    id: '66666666-2222-2222-2222-222222222222',
+    dataHoraInicio: `${hojeEmMaceio()}T09:00:00-03:00`,
+    dataHoraFim: `${hojeEmMaceio()}T09:30:00-03:00`,
+    duracaoMinutos: 30,
+    status: 'CONCLUIDA',
+    observacoes: 'Consulta concluída sem intercorrências.',
+    pacienteId: PACIENTES_DENTISTA[1].id,
+    pacienteNome: PACIENTES_DENTISTA[1].nome,
+    procedimentoId: PROCEDIMENTOS[0].id,
+    procedimentoTitulo: PROCEDIMENTOS[0].titulo,
+    procedimentoSelo: PROCEDIMENTOS[0].selo,
+    profissionalId: PERFIL_DENTISTA.profissionalId,
+    profissionalNomeExibicao: PERFIL_DENTISTA.nomeExibicao,
+    profissionalCro: PERFIL_DENTISTA.cro,
+  },
+];
+
+export const RESUMO_DENTISTA: ResumoDentista = {
+  atendimentosNoMes: 21,
+  totalPacientes: PACIENTES_DENTISTA.length,
+  proximas: 1,
+  concluidas: 1,
+  proximosAtendimentos: [AGENDAMENTOS_DENTISTA[0]],
+};
+
+export const RELATORIOS_DENTISTA: RelatorioDentista[] = [
+  {
+    id: '77777777-1111-1111-1111-111111111111',
+    titulo: 'Profilaxia & Orientação',
+    dataRelatorio: hojeEmMaceio(),
+    resumo: 'Remoção de tártaro e orientação de escovação.',
+    pacienteId: PACIENTES_DENTISTA[0].id,
+    pacienteNome: PACIENTES_DENTISTA[0].nome,
+    profissionalNomeExibicao: PERFIL_DENTISTA.nomeExibicao,
+  },
+];
 
 export function disponibilidadePara(data: string): Disponibilidade {
   return {
