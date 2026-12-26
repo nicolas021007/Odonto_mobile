@@ -20,4 +20,15 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, UUID> 
 
     @EntityGraph(attributePaths = {"paciente", "profissional", "procedimento"})
     List<Agendamento> findByStatusOrderByDataHoraInicioAsc(StatusAgendamento status);
+
+    @EntityGraph(attributePaths = {"paciente", "profissional", "procedimento"})
+    List<Agendamento> findByProfissionalIdOrderByDataHoraInicioAsc(UUID profissionalId);
+
+    @EntityGraph(attributePaths = {"paciente", "profissional", "procedimento"})
+    List<Agendamento> findByProfissionalIdAndStatusOrderByDataHoraInicioAsc(
+        UUID profissionalId, StatusAgendamento status);
+
+    @EntityGraph(attributePaths = {"paciente", "profissional", "procedimento"})
+    List<Agendamento> findByProfissionalIdAndDataHoraInicioBetween(
+        UUID profissionalId, OffsetDateTime inicio, OffsetDateTime fim);
 }

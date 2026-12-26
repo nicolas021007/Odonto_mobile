@@ -11,4 +11,7 @@ public interface RelatorioRepository extends JpaRepository<Relatorio, UUID> {
 
     @EntityGraph(attributePaths = "profissional")
     List<Relatorio> findByPacienteIdOrderByDataRelatorioDesc(UUID pacienteId);
+
+    @EntityGraph(attributePaths = {"paciente", "profissional"})
+    List<Relatorio> findByProfissionalIdOrderByDataRelatorioDesc(UUID profissionalId);
 }

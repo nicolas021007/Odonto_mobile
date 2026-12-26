@@ -46,8 +46,33 @@ public class Profissional {
     protected Profissional() {
     }
 
+    public Profissional(UUID id, Usuario usuario, String nome, String nomeExibicao, String cro,
+                        String especialidade, String abordagem, OffsetDateTime agora) {
+        this.id = id;
+        this.usuario = usuario;
+        this.nome = nome;
+        this.nomeExibicao = nomeExibicao;
+        this.cro = cro;
+        this.especialidade = especialidade;
+        this.abordagem = abordagem;
+        this.criadoEm = agora;
+        this.atualizadoEm = agora;
+    }
+
     public void vincularUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+
+    public void atualizarDadosProfissionais(String nome, String nomeExibicao, String cro,
+                                            String especialidade, String abordagem, OffsetDateTime agora) {
+        this.nome = nome;
+        this.nomeExibicao = nomeExibicao;
+        this.cro = cro;
+        this.especialidade = especialidade;
+        if (abordagem != null) {
+            this.abordagem = abordagem;
+        }
+        this.atualizadoEm = agora;
     }
 
     public UUID getId() {
