@@ -45,7 +45,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Web: `http://localhost:5173` (proxy `/api` -> `http://localhost:8080`).
+Web: `http://localhost:5173` (proxy `/api` -> `http://localhost:8080/api`, preservando o prefixo).
 
 ## Rodando com Docker Compose (api + web + banco)
 ```bash
@@ -78,9 +78,30 @@ As migrações Flyway ficam em `backend/src/main/resources/db/migration/`.
 ## Segurança
 Veja `SEGURANCA.md` para o status de atendimento dos requisitos de segurança.
 
+## Usuários de demonstração (opcional)
+Para criar os 2 usuários fictícios de demonstração, preencha **ambas** as senhas no `.env` antes de subir o Compose:
+
+```
+MELO_DEMO_SENHA_DENTISTA=...
+MELO_DEMO_SENHA_PACIENTE=...
+```
+
+E-mails padrão: `dentista@demo.meloodontologia.com` e `paciente@demo.meloodontologia.com`.
+Sem essas variáveis, o seed é ignorado e você pode criar um paciente pelo próprio app (`/cadastro-paciente`). Senhas nunca ficam no Git nem em logs.
+
+## Endpoints de autenticação
+| Método | Caminho | Descrição |
+|---|---|---|
+| `GET` | `/api/autenticacao/me` | Usuário autenticado (emite cookie `XSRF-TOKEN`) |
+| `POST` | `/api/autenticacao/cadastro` | Cria paciente + sessão |
+| `POST` | `/api/autenticacao/entrar` | Autentica + sessão |
+| `POST` | `/api/autenticacao/sair` | Invalida sessão e remove cookie |
+
+Todos os POST exigem o header `X-XSRF-TOKEN`, lido do cookie `XSRF-TOKEN` pelo front-end.
+
 ## Fases do projeto
-1. **Base** (atual): estrutura, Docker, Flyway, tokens de design, logo e fontes locais.
-2. Segurança e autenticação.
+1. **Base**: estrutura, Docker, Flyway, tokens de design, logo e fontes locais.
+2. **Segurança e autenticação (enxuta, atual)**: login/cadastro, sessão em cookie, perfis, cabeçalhos básicos; pendências em `SEGURANCA.md`.
 3. Fluxos do paciente.
 4. Fluxos do dentista.
 5. Responsividade e acessibilidade.

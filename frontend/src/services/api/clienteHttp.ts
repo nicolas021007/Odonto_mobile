@@ -7,15 +7,29 @@ export type ErroApi = {
   campos?: Array<{ campo: string; mensagem: string }>;
 };
 
+function lerCookie(nome: string): string | null {
+  const trecho = document.cookie.split('; ').find((item) => item.startsWith(`${nome}=`));
+  return trecho ? decodeURIComponent(trecho.slice(nome.length + 1)) : null;
+}
+
+function metodoAlteraEstado(metodo: string): boolean {
+  return !['GET', 'HEAD', 'OPTIONS'].includes(metodo.toUpperCase());
+}
+
 export async function requisicao<T>(caminho: string, init?: RequestInit): Promise<T> {
+  const metodo = init?.method ?? 'GET';
+  const headers = new Headers(init?.headers ?? {});
+  if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+  headers.set('Accept', 'application/json');
+  if (metodoAlteraEstado(metodo)) {
+    const tokenCsrf = lerCookie('XSRF-TOKEN');
+    if (tokenCsrf) headers.set('X-XSRF-TOKEN', tokenCsrf);
+  }
+
   const resposta = await fetch(`${BASE_URL}${caminho}`, {
     credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      ...(init?.headers ?? {}),
-    },
     ...init,
+    headers,
   });
 
   if (!resposta.ok) {

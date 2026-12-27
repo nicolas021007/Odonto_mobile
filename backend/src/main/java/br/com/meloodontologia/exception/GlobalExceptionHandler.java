@@ -10,6 +10,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.List;
 
@@ -80,6 +81,42 @@ public class GlobalExceptionHandler {
             request.getRequestURI()
         );
         return ResponseEntity.badRequest().body(resposta);
+    }
+
+    @ExceptionHandler(AutenticacaoInvalidaException.class)
+    public ResponseEntity<ErroResposta> tratarAutenticacaoInvalida(AutenticacaoInvalidaException ex,
+                                                                   HttpServletRequest request) {
+        ErroResposta resposta = new ErroResposta(
+            HttpStatus.UNAUTHORIZED.value(),
+            "Não autorizado",
+            ex.getMessage(),
+            request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(resposta);
+    }
+
+    @ExceptionHandler(AcessoNegadoException.class)
+    public ResponseEntity<ErroResposta> tratarAcessoNegado(AcessoNegadoException ex,
+                                                            HttpServletRequest request) {
+        ErroResposta resposta = new ErroResposta(
+            HttpStatus.FORBIDDEN.value(),
+            "Acesso negado",
+            ex.getMessage(),
+            request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(resposta);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErroResposta> tratarAcessoNegadoSpring(AccessDeniedException ex,
+                                                                  HttpServletRequest request) {
+        ErroResposta resposta = new ErroResposta(
+            HttpStatus.FORBIDDEN.value(),
+            "Acesso negado",
+            "Você não tem permissão para acessar este recurso.",
+            request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(resposta);
     }
 
     @ExceptionHandler(Exception.class)

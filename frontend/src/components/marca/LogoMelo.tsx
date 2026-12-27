@@ -1,56 +1,86 @@
 type LogoMeloProps = {
   className?: string;
   titulo?: string;
+  variante?: 'header' | 'hero';
 };
 
-export function LogoMelo({ className, titulo = 'Melo Odontologia' }: LogoMeloProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 320 96"
-      role="img"
-      aria-label={titulo}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="melo-verde" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1B6B32" />
-          <stop offset="100%" stopColor="#5EB546" />
-        </linearGradient>
-      </defs>
-      <g fill="none" fillRule="evenodd">
-        <path
-          d="M52 14c-14.36 0-26 11.64-26 26 0 10.2 5.87 19.03 14.42 23.3L46 82c.86 2.38 3.12 3.96 5.65 3.96h.7c2.53 0 4.79-1.58 5.65-3.96l5.58-18.7C72.13 59.03 78 50.2 78 40c0-14.36-11.64-26-26-26Z"
-          fill="url(#melo-verde)"
-        />
-        <path
-          d="M44 38c0-4.42 3.58-8 8-8s8 3.58 8 8c0 3.04-1.7 5.68-4.2 7.03L54 55h-4l-1.8-9.97A7.99 7.99 0 0 1 44 38Z"
-          fill="#FFFFFF"
-          fillOpacity="0.92"
-        />
+/** Logo vetorial oficial do protótipo (sem CDN, sem HTML injetado). */
+export function LogoMelo({
+  className,
+  titulo = 'Melo Odontologia',
+  variante = 'header',
+}: LogoMeloProps) {
+  if (variante === 'hero') {
+    return (
+      <svg
+        className={className}
+        viewBox="0 0 360 104"
+        fill="none"
+        role="img"
+        aria-label={titulo}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M16 20 C42 32, 74 32, 100 20 L100 32 C74 44, 42 44, 16 32 Z" fill="#5EB546" />
+        <path d="M16 36 C42 48, 74 48, 100 36 L100 86 L82 86 L82 62 L34 62 L34 86 L16 86 Z" fill="#1B6B32" />
         <text
-          x="96"
-          y="48"
+          x="116"
+          y="62"
           fill="#1B6B32"
-          fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-          fontSize="34"
+          fontFamily="Plus Jakarta Sans, Inter, sans-serif"
           fontWeight="700"
-          letterSpacing="1"
+          fontSize="46"
+          letterSpacing="3.5"
         >
           MELO
         </text>
         <text
-          x="96"
-          y="72"
-          fill="#1E2420"
+          x="118"
+          y="85"
+          fill="#1B6B32"
           fontFamily="Inter, sans-serif"
-          fontSize="15"
           fontWeight="600"
+          fontSize="14"
           letterSpacing="5"
         >
           ODONTOLOGIA
         </text>
-      </g>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 340 92"
+      fill="none"
+      role="img"
+      aria-label={titulo}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M10 16 C35 28, 65 28, 90 16 L90 27 C65 39, 35 39, 10 27 Z" fill="#5EB546" />
+      <path d="M10 31 C35 43, 65 43, 90 31 L90 80 L73 80 L73 58 L27 58 L27 80 L10 80 Z" fill="#1B6B32" />
+      <text
+        x="105"
+        y="57"
+        fill="#1B6B32"
+        fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+        fontWeight="700"
+        fontSize="43"
+        letterSpacing="3"
+      >
+        MELO
+      </text>
+      <text
+        x="107"
+        y="79"
+        fill="#1B6B32"
+        fontFamily="Inter, sans-serif"
+        fontWeight="600"
+        fontSize="13.5"
+        letterSpacing="4.6"
+      >
+        ODONTOLOGIA
+      </text>
     </svg>
   );
 }

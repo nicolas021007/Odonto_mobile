@@ -15,3 +15,5 @@ app:
     origens-permitidas: []
   seguranca:
     cookie-seguro: true
+    nome-cookie: __Host-melo_sessao
+    expiracao-sessao-minutos: 480
