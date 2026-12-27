@@ -12,4 +12,6 @@ public interface ProfissionalRepository extends JpaRepository<Profissional, UUID
     List<Profissional> findAllByOrderByCroAsc();
 
     Optional<Profissional> findByUsuarioId(UUID usuarioId);
+
+    boolean existsByCro(String cro);
 }

@@ -20,12 +20,7 @@ type Props = {
   aoConcluir: () => void;
 };
 
-export function FormularioAgendamento({
-  pacientes,
-  procedimentos,
-  aoCancelar,
-  aoConcluir,
-}: Props) {
+export function FormularioAgendamento({ pacientes, procedimentos, aoCancelar, aoConcluir }: Props) {
   const { mostrarToast } = useToast();
   const criar = useCriarAgendamentoDentista();
 
@@ -55,12 +50,18 @@ export function FormularioAgendamento({
         mostrarToast('Horário já ocupado. Escolha outro horário ou procedimento.', 'erro');
         return;
       }
-      mostrarToast(api.campos?.[0]?.mensagem || api.mensagem || 'Não foi possível agendar.', 'erro');
+      mostrarToast(
+        api.campos?.[0]?.mensagem || api.mensagem || 'Não foi possível agendar.',
+        'erro',
+      );
     }
   });
 
   return (
-    <section className="ui-card space-y-4 p-5" aria-label="Agendar consulta">
+    <section
+      className="ui-card mx-auto space-y-4 p-5 sm:p-6 lg:max-w-4xl"
+      aria-label="Agendar consulta"
+    >
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-base font-bold text-tinta">Agendar Consulta na Clínica</h1>
         <button
@@ -73,33 +74,45 @@ export function FormularioAgendamento({
       </div>
 
       <form onSubmit={aoSalvar} noValidate className="space-y-3">
-        <div>
-          <label htmlFor="agenda-paciente" className="mb-1 block text-xs font-semibold text-tinta">
-            Paciente
-          </label>
-          <select id="agenda-paciente" className="field-input" {...register('pacienteId')}>
-            {pacientes.length === 0 && <option value="">Nenhum paciente cadastrado</option>}
-            {pacientes.map((paciente) => (
-              <option key={paciente.id} value={paciente.id}>
-                {paciente.nome}
-              </option>
-            ))}
-          </select>
-          <CampoErro mensagem={errors.pacienteId?.message} />
-        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="agenda-paciente"
+              className="mb-1 block text-xs font-semibold text-tinta"
+            >
+              Paciente
+            </label>
+            <select id="agenda-paciente" className="field-input" {...register('pacienteId')}>
+              {pacientes.length === 0 && <option value="">Nenhum paciente cadastrado</option>}
+              {pacientes.map((paciente) => (
+                <option key={paciente.id} value={paciente.id}>
+                  {paciente.nome}
+                </option>
+              ))}
+            </select>
+            <CampoErro mensagem={errors.pacienteId?.message} />
+          </div>
 
-        <div>
-          <label htmlFor="agenda-procedimento" className="mb-1 block text-xs font-semibold text-tinta">
-            Procedimento
-          </label>
-          <select id="agenda-procedimento" className="field-input" {...register('procedimentoId')}>
-            {procedimentos.map((procedimento) => (
-              <option key={procedimento.id} value={procedimento.id}>
-                {procedimento.titulo} ({procedimento.duracaoMinutos} min)
-              </option>
-            ))}
-          </select>
-          <CampoErro mensagem={errors.procedimentoId?.message} />
+          <div>
+            <label
+              htmlFor="agenda-procedimento"
+              className="mb-1 block text-xs font-semibold text-tinta"
+            >
+              Procedimento
+            </label>
+            <select
+              id="agenda-procedimento"
+              className="field-input"
+              {...register('procedimentoId')}
+            >
+              {procedimentos.map((procedimento) => (
+                <option key={procedimento.id} value={procedimento.id}>
+                  {procedimento.titulo} ({procedimento.duracaoMinutos} min)
+                </option>
+              ))}
+            </select>
+            <CampoErro mensagem={errors.procedimentoId?.message} />
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -133,7 +146,10 @@ export function FormularioAgendamento({
         </div>
 
         <div>
-          <label htmlFor="agenda-observacoes" className="mb-1 block text-xs font-semibold text-tinta">
+          <label
+            htmlFor="agenda-observacoes"
+            className="mb-1 block text-xs font-semibold text-tinta"
+          >
             Observações do atendimento (opcional)
           </label>
           <textarea
@@ -146,7 +162,11 @@ export function FormularioAgendamento({
           <CampoErro mensagem={errors.observacoes?.message} />
         </div>
 
-        <button type="submit" disabled={isSubmitting} className="btn-primary w-full text-sm">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-primary mx-auto w-full text-sm sm:max-w-sm"
+        >
           Confirmar na Agenda
         </button>
       </form>

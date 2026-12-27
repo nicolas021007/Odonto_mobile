@@ -3,6 +3,7 @@ import { EscolhaPerfilPage } from '../pages/comum/EscolhaPerfilPage';
 import { AcessoDentistaPage } from '../pages/comum/AcessoDentistaPage';
 import { EntrarPacientePage } from '../pages/comum/EntrarPacientePage';
 import { CadastroPacientePage } from '../pages/comum/CadastroPacientePage';
+import { CadastroDentistaPage } from '../pages/comum/CadastroDentistaPage';
 import { AreaPacientePage } from '../pages/paciente/AreaPacientePage';
 import { InicioPacientePage } from '../pages/paciente/InicioPacientePage';
 import { AgendarPacientePage } from '../pages/paciente/AgendarPacientePage';
@@ -25,6 +26,7 @@ export function Rotas() {
       <Route path="/entrar-paciente" element={<EntrarPacientePage />} />
       <Route path="/entrar-dentista" element={<AcessoDentistaPage />} />
       <Route path="/cadastro-paciente" element={<CadastroPacientePage />} />
+      <Route path="/cadastro-dentista" element={<CadastroDentistaPage />} />
 
       <Route
         path="/paciente"

@@ -6,10 +6,7 @@ import { EstadoErro } from '../../components/ui/EstadoErro';
 import { EstadoVazio } from '../../components/ui/EstadoVazio';
 import { CartaoAgendamento } from '../../features/dentista/components/CartaoAgendamento';
 import { FormularioAgendamento } from '../../features/dentista/components/FormularioAgendamento';
-import {
-  useAgendamentosDentista,
-  usePacientesDentista,
-} from '../../hooks/useDadosDentista';
+import { useAgendamentosDentista, usePacientesDentista } from '../../hooks/useDadosDentista';
 import { useProcedimentos } from '../../hooks/useDadosPaciente';
 import type { StatusAgendamentoDentista } from '../../types/dentista';
 
@@ -61,7 +58,7 @@ export function AgendaDentistaPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-bold text-tinta">Agenda de Consultas</h1>
+        <h1 className="text-lg font-bold text-tinta sm:text-xl">Agenda de Consultas</h1>
         <button
           type="button"
           onClick={() => setFormularioAberto(true)}
@@ -115,7 +112,7 @@ export function AgendaDentistaPage() {
           }
         />
       ) : (
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {agendamentosQuery.data.map((agendamento) => (
             <CartaoAgendamento key={agendamento.id} agendamento={agendamento} />
           ))}

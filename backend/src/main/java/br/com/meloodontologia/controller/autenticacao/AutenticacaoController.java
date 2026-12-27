@@ -1,5 +1,6 @@
 package br.com.meloodontologia.controller.autenticacao;
 
+import br.com.meloodontologia.dto.autenticacao.CadastroDentistaRequest;
 import br.com.meloodontologia.dto.autenticacao.CadastroRequest;
 import br.com.meloodontologia.dto.autenticacao.EntradaRequest;
 import br.com.meloodontologia.dto.autenticacao.UsuarioResponse;
@@ -29,6 +30,13 @@ public class AutenticacaoController {
     public ResponseEntity<UsuarioResponse> cadastrar(@Valid @RequestBody CadastroRequest requisicao,
                                                      HttpServletResponse resposta) {
         UsuarioResponse usuario = autenticacaoService.cadastrar(requisicao, resposta);
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuario);
+    }
+
+    @PostMapping("/cadastro-dentista")
+    public ResponseEntity<UsuarioResponse> cadastrarDentista(@Valid @RequestBody CadastroDentistaRequest requisicao,
+                                                             HttpServletResponse resposta) {
+        UsuarioResponse usuario = autenticacaoService.cadastrarDentista(requisicao, resposta);
         return ResponseEntity.status(HttpStatus.CREATED).body(usuario);
     }
 

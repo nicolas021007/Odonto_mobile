@@ -41,7 +41,7 @@ export function EtapaProfissional({
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {profissionais.map((pessoa) => {
           const selecionado = selecionadoId === pessoa.id;
           return (
@@ -61,7 +61,9 @@ export function EtapaProfissional({
               </div>
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-bold text-tinta sm:text-base">{pessoa.nomeExibicao}</h2>
+                  <h2 className="text-sm font-bold text-tinta sm:text-base">
+                    {pessoa.nomeExibicao}
+                  </h2>
                   <span className="rounded-md border border-borda bg-superficie px-2 py-0.5 font-mono text-[11px] font-bold text-institucional">
                     {pessoa.cro}
                   </span>
@@ -74,7 +76,7 @@ export function EtapaProfissional({
         })}
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 pt-1">
+      <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5 pt-1">
         <button type="button" onClick={aoVoltar} className="btn-secondary text-xs sm:text-sm">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar

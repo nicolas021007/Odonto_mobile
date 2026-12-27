@@ -43,7 +43,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                 .requestMatchers("/actuator/**").denyAll()
-                .requestMatchers("/api/autenticacao/entrar", "/api/autenticacao/cadastro").permitAll()
+                .requestMatchers("/api/autenticacao/entrar", "/api/autenticacao/cadastro", "/api/autenticacao/cadastro-dentista").permitAll()
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html").denyAll()
                 .anyRequest().authenticated()
             )

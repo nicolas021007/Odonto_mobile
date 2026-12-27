@@ -44,8 +44,8 @@ export function ChatPacientePage() {
   });
 
   return (
-    <div className="space-y-3">
-      <div className="ui-card flex items-center justify-between p-3.5">
+    <div className="mx-auto w-full max-w-4xl space-y-3">
+      <div className="ui-card flex items-center justify-between p-3.5 sm:p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-institucional text-sm font-bold text-white">
             M
@@ -71,7 +71,7 @@ export function ChatPacientePage() {
       )}
 
       {mensagens.length > 0 && (
-        <div className="ui-card max-h-80 space-y-3 overflow-y-auto bg-[#F7FAF7] p-4">
+        <div className="ui-card max-h-80 space-y-3 overflow-y-auto bg-[#F7FAF7] p-4 sm:max-h-[420px] lg:max-h-[520px]">
           {mensagens.map((msg) => {
             const doPaciente = msg.remetente === 'PACIENTE';
             return (
@@ -80,7 +80,7 @@ export function ChatPacientePage() {
                 className={`flex flex-col ${doPaciente ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm ${
+                  className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:max-w-[70%] sm:text-sm lg:max-w-[60%] ${
                     doPaciente
                       ? 'rounded-br-sm bg-institucional text-white'
                       : 'rounded-bl-sm border border-borda bg-superficie text-tinta'

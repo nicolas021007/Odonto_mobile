@@ -63,29 +63,35 @@ export function PerfilPacientePage() {
         </div>
       </div>
 
-      <form onSubmit={aoSalvar} noValidate className="ui-card space-y-2.5 p-4">
-        <label
-          htmlFor="preferencia"
-          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-institucional"
-        >
-          <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-          Preferência de Conforto na Consulta
-        </label>
-        <input
-          id="preferencia"
-          type="text"
-          placeholder="Ex.: ambiente calmo, sem música, explicar cada etapa"
-          className="field-input"
-          aria-invalid={Boolean(errors.preferencia)}
-          {...register('preferencia')}
-        />
-        {errors.preferencia && (
-          <p className="text-xs text-red-700">{errors.preferencia.message}</p>
-        )}
+      <form
+        onSubmit={aoSalvar}
+        noValidate
+        className="ui-card space-y-2.5 p-4 lg:flex lg:items-end lg:gap-3"
+      >
+        <div className="space-y-2.5 lg:flex-1">
+          <label
+            htmlFor="preferencia"
+            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-institucional"
+          >
+            <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+            Preferência de Conforto na Consulta
+          </label>
+          <input
+            id="preferencia"
+            type="text"
+            placeholder="Ex.: ambiente calmo, sem música, explicar cada etapa"
+            className="field-input"
+            aria-invalid={Boolean(errors.preferencia)}
+            {...register('preferencia')}
+          />
+          {errors.preferencia && (
+            <p className="text-xs text-red-700">{errors.preferencia.message}</p>
+          )}
+        </div>
         <button
           type="submit"
           disabled={isSubmitting || atualizarPreferencia.isPending}
-          className="btn-primary w-full text-xs sm:text-sm"
+          className="btn-primary w-full text-xs sm:text-sm lg:w-auto lg:shrink-0"
         >
           <Save className="h-4 w-4" aria-hidden="true" />
           Salvar preferência
@@ -101,28 +107,30 @@ export function PerfilPacientePage() {
         {agendamentosQuery.isSuccess && historico.length === 0 && (
           <EstadoVazio descricao="Você ainda não possui consultas registradas." />
         )}
-        {historico.map((item) => (
-          <div
-            key={item.id}
-            className="ui-card flex items-center justify-between gap-2 p-4 text-xs sm:text-sm"
-          >
-            <div>
-              <p className="font-bold text-tinta">{item.procedimentoTitulo}</p>
-              <p className="text-xs text-textoSuave">
-                {formatarDataHora(item.dataHoraInicio)} • {item.profissionalNomeExibicao}
-              </p>
-            </div>
-            <span
-              className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                item.status === 'PROXIMA'
-                  ? 'bg-suave text-institucional'
-                  : 'bg-fundo text-textoSuave'
-              }`}
+        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+          {historico.map((item) => (
+            <div
+              key={item.id}
+              className="ui-card flex items-center justify-between gap-2 p-4 text-xs sm:text-sm"
             >
-              {rotuloStatus(item.status)}
-            </span>
-          </div>
-        ))}
+              <div>
+                <p className="font-bold text-tinta">{item.procedimentoTitulo}</p>
+                <p className="text-xs text-textoSuave">
+                  {formatarDataHora(item.dataHoraInicio)} • {item.profissionalNomeExibicao}
+                </p>
+              </div>
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                  item.status === 'PROXIMA'
+                    ? 'bg-suave text-institucional'
+                    : 'bg-fundo text-textoSuave'
+                }`}
+              >
+                {rotuloStatus(item.status)}
+              </span>
+            </div>
+          ))}
+        </div>
       </section>
 
       {paciente.relatorios.length > 0 && (
@@ -131,18 +139,20 @@ export function PerfilPacientePage() {
             <FileText className="h-4 w-4 text-institucional" aria-hidden="true" />
             Relatórios Clínicos
           </h2>
-          {paciente.relatorios.map((relatorio) => (
-            <div key={relatorio.id} className="ui-card space-y-1 p-4 text-xs sm:text-sm">
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-bold text-tinta">{relatorio.titulo}</p>
-                <span className="font-mono text-[11px] text-textoSuave">
-                  {formatarDataLocal(relatorio.dataRelatorio)}
-                </span>
+          <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+            {paciente.relatorios.map((relatorio) => (
+              <div key={relatorio.id} className="ui-card space-y-1 p-4 text-xs sm:text-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-bold text-tinta">{relatorio.titulo}</p>
+                  <span className="font-mono text-[11px] text-textoSuave">
+                    {formatarDataLocal(relatorio.dataRelatorio)}
+                  </span>
+                </div>
+                <p className="text-xs text-textoSuave">{relatorio.profissionalNome}</p>
+                <p className="text-xs leading-relaxed text-tinta/85">{relatorio.resumo}</p>
               </div>
-              <p className="text-xs text-textoSuave">{relatorio.profissionalNome}</p>
-              <p className="text-xs leading-relaxed text-tinta/85">{relatorio.resumo}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </section>
       )}
     </div>

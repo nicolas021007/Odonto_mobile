@@ -6,7 +6,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { LogoMelo } from '../../components/marca/LogoMelo';
 import { useToast } from '../../components/ui/ToastContexto';
 import { useAutenticacao } from '../../hooks/useAutenticacao';
-import { cadastroSchema, type CadastroFormulario } from '../../schemas/autenticacao/autenticacaoSchema';
+import {
+  cadastroSchema,
+  type CadastroFormulario,
+} from '../../schemas/autenticacao/autenticacaoSchema';
 
 export function CadastroPacientePage() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -35,7 +38,7 @@ export function CadastroPacientePage() {
 
   return (
     <main className="flex min-h-screen flex-col bg-fundo pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-10">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-10 sm:max-w-lg lg:max-w-xl lg:py-14">
         <div className="mb-8 flex flex-col items-center gap-4 text-center">
           <LogoMelo className="h-auto w-52" />
           <div>
@@ -123,7 +126,10 @@ export function CadastroPacientePage() {
         </form>
 
         <div className="mt-6 flex flex-col items-center gap-2 text-center text-sm">
-          <Link to="/entrar-paciente" className="min-h-11 py-2 font-semibold text-institucional underline">
+          <Link
+            to="/entrar-paciente"
+            className="min-h-11 py-2 font-semibold text-institucional underline"
+          >
             Já tenho conta? Entrar
           </Link>
           <Link to="/" className="min-h-11 py-2 text-tinta/60">

@@ -53,7 +53,7 @@ export function EtapaRevisao({
         </p>
       </div>
 
-      <div className="ui-card space-y-3 p-5 text-xs sm:text-sm">
+      <div className="ui-card mx-auto max-w-2xl space-y-3 p-5 text-xs sm:text-sm">
         {linhas.map((linha) => (
           <div
             key={linha.rotulo}
@@ -79,7 +79,7 @@ export function EtapaRevisao({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5">
         <button type="button" onClick={aoVoltar} className="btn-secondary text-xs sm:text-sm">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Alterar

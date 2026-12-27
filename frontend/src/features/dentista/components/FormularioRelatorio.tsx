@@ -45,7 +45,10 @@ export function FormularioRelatorio({ pacientes, aoCancelar, aoConcluir }: Props
   });
 
   return (
-    <section className="ui-card space-y-4 p-5" aria-label="Novo relatório de atendimento">
+    <section
+      className="ui-card mx-auto space-y-4 p-5 sm:p-6 lg:max-w-4xl"
+      aria-label="Novo relatório de atendimento"
+    >
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-base font-bold text-tinta">Novo Relatório de Atendimento</h1>
         <button
@@ -58,33 +61,41 @@ export function FormularioRelatorio({ pacientes, aoCancelar, aoConcluir }: Props
       </div>
 
       <form onSubmit={aoSalvar} noValidate className="space-y-3">
-        <div>
-          <label htmlFor="relatorio-paciente" className="mb-1 block text-xs font-semibold text-tinta">
-            Paciente
-          </label>
-          <select id="relatorio-paciente" className="field-input" {...register('pacienteId')}>
-            {pacientes.length === 0 && <option value="">Nenhum paciente cadastrado</option>}
-            {pacientes.map((paciente) => (
-              <option key={paciente.id} value={paciente.id}>
-                {paciente.nome}
-              </option>
-            ))}
-          </select>
-          <CampoErro mensagem={errors.pacienteId?.message} />
-        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="relatorio-paciente"
+              className="mb-1 block text-xs font-semibold text-tinta"
+            >
+              Paciente
+            </label>
+            <select id="relatorio-paciente" className="field-input" {...register('pacienteId')}>
+              {pacientes.length === 0 && <option value="">Nenhum paciente cadastrado</option>}
+              {pacientes.map((paciente) => (
+                <option key={paciente.id} value={paciente.id}>
+                  {paciente.nome}
+                </option>
+              ))}
+            </select>
+            <CampoErro mensagem={errors.pacienteId?.message} />
+          </div>
 
-        <div>
-          <label htmlFor="relatorio-titulo" className="mb-1 block text-xs font-semibold text-tinta">
-            Título
-          </label>
-          <input
-            id="relatorio-titulo"
-            type="text"
-            placeholder="Ex.: Profilaxia & Orientação"
-            className="field-input"
-            {...register('titulo')}
-          />
-          <CampoErro mensagem={errors.titulo?.message} />
+          <div>
+            <label
+              htmlFor="relatorio-titulo"
+              className="mb-1 block text-xs font-semibold text-tinta"
+            >
+              Título
+            </label>
+            <input
+              id="relatorio-titulo"
+              type="text"
+              placeholder="Ex.: Profilaxia & Orientação"
+              className="field-input"
+              {...register('titulo')}
+            />
+            <CampoErro mensagem={errors.titulo?.message} />
+          </div>
         </div>
 
         <div>
@@ -101,7 +112,11 @@ export function FormularioRelatorio({ pacientes, aoCancelar, aoConcluir }: Props
           <CampoErro mensagem={errors.resumo?.message} />
         </div>
 
-        <button type="submit" disabled={isSubmitting} className="btn-primary w-full text-sm">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-primary mx-auto w-full text-sm sm:max-w-sm"
+        >
           Salvar Relatório
         </button>
       </form>

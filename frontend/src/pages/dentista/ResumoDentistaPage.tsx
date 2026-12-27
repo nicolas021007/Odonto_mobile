@@ -64,7 +64,7 @@ export function ResumoDentistaPage() {
 
   return (
     <div className="space-y-4">
-      <div className="ui-card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="ui-card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between lg:p-6">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-institucional">
             {perfil ? `${perfil.cro} • ${perfil.clinicaNome}` : 'Painel Clínico'}
@@ -130,7 +130,7 @@ export function ResumoDentistaPage() {
             }
           />
         ) : (
-          <div className="space-y-2.5">
+          <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
             {resumo.proximosAtendimentos.slice(0, 3).map((agendamento) => (
               <CartaoAgendamento key={agendamento.id} agendamento={agendamento} compacto />
             ))}

@@ -65,7 +65,7 @@ export function PerfilDentistaPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="ui-card space-y-1 p-4">
           <span className="text-[11px] font-bold uppercase tracking-wider text-textoSuave">
             Nome Completo
@@ -80,7 +80,7 @@ export function PerfilDentistaPage() {
           <p className="font-mono text-sm font-bold text-institucional">{perfil.cro}</p>
         </div>
 
-        <div className="ui-card space-y-1 p-4 sm:col-span-2">
+        <div className="ui-card space-y-1 p-4 sm:col-span-2 lg:col-span-3">
           <span className="text-[11px] font-bold uppercase tracking-wider text-textoSuave">
             Especialidade(s)
           </span>

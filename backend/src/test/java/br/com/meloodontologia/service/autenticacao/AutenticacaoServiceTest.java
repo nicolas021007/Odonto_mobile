@@ -2,11 +2,13 @@ package br.com.meloodontologia.service.autenticacao;
 
 import br.com.meloodontologia.domain.usuario.PerfilUsuario;
 import br.com.meloodontologia.domain.usuario.Usuario;
+import br.com.meloodontologia.dto.autenticacao.CadastroDentistaRequest;
 import br.com.meloodontologia.dto.autenticacao.CadastroRequest;
 import br.com.meloodontologia.dto.autenticacao.EntradaRequest;
 import br.com.meloodontologia.exception.AutenticacaoInvalidaException;
 import br.com.meloodontologia.exception.RegraDeNegocioException;
 import br.com.meloodontologia.mapper.usuario.UsuarioMapper;
+import br.com.meloodontologia.repository.profissional.ProfissionalRepository;
 import br.com.meloodontologia.repository.usuario.UsuarioRepository;
 import jakarta.servlet.http.HttpServletResponse;
 import org.junit.jupiter.api.Test;
@@ -32,6 +34,9 @@ class AutenticacaoServiceTest {
 
     @Mock
     private UsuarioRepository usuarioRepository;
+
+    @Mock
+    private ProfissionalRepository profissionalRepository;
 
     @Mock
     private SessaoService sessaoService;
@@ -78,5 +83,34 @@ class AutenticacaoServiceTest {
             () -> service.entrar(new EntradaRequest("paciente@exemplo.com", "errada123"),
                 mock(HttpServletResponse.class)));
         verify(sessaoService, never()).criarSessao(any(), any());
+    }
+
+    @Test
+    void cadastroDentistaCriaUsuarioEProfissional() {
+        HttpServletResponse resposta = mock(HttpServletResponse.class);
+        when(usuarioRepository.existsByEmail("dra@exemplo.com")).thenReturn(false);
+        when(profissionalRepository.existsByCro("CRO-SE 9999")).thenReturn(false);
+        when(codificadorSenha.encode("senha1234")).thenReturn("hash-bcrypt");
+
+        service.cadastrarDentista(new CadastroDentistaRequest(
+            "Dra. Ana Souza", "Dra. Ana", "CRO-SE 9999", "Ortodontia",
+            "dra@exemplo.com", "senha1234"), resposta);
+
+        verify(usuarioRepository).save(any(Usuario.class));
+        verify(profissionalRepository).save(any());
+        verify(sessaoService).criarSessao(any(Usuario.class), any(HttpServletResponse.class));
+    }
+
+    @Test
+    void cadastroDentistaRejeitaCroDuplicado() {
+        when(usuarioRepository.existsByEmail("dra@exemplo.com")).thenReturn(false);
+        when(profissionalRepository.existsByCro("CRO-SE 9999")).thenReturn(true);
+
+        assertThrows(RegraDeNegocioException.class,
+            () -> service.cadastrarDentista(new CadastroDentistaRequest(
+                "Dra. Ana Souza", "Dra. Ana", "CRO-SE 9999", "Ortodontia",
+                "dra@exemplo.com", "senha1234"), mock(HttpServletResponse.class)));
+        verify(usuarioRepository, never()).save(any());
+        verify(profissionalRepository, never()).save(any());
     }
 }

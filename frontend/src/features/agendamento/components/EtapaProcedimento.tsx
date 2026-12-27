@@ -23,7 +23,7 @@ export function EtapaProcedimento({
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {procedimentos.map((item) => {
           const selecionado = selecionadoId === item.id;
           return (
@@ -62,7 +62,11 @@ export function EtapaProcedimento({
         })}
       </div>
 
-      <button type="button" onClick={aoContinuar} className="btn-primary w-full text-sm">
+      <button
+        type="button"
+        onClick={aoContinuar}
+        className="btn-primary mx-auto w-full text-sm sm:max-w-md"
+      >
         Continuar para Profissional
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>

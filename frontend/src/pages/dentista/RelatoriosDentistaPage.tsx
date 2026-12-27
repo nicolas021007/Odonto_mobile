@@ -36,7 +36,7 @@ export function RelatoriosDentistaPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-bold text-tinta">Relatórios de Atendimento</h1>
+        <h1 className="text-lg font-bold text-tinta sm:text-xl">Relatórios de Atendimento</h1>
         <button
           type="button"
           onClick={() => setFormularioAberto(true)}
@@ -68,7 +68,7 @@ export function RelatoriosDentistaPage() {
           }
         />
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {relatoriosQuery.data.map((relatorio) => (
             <CartaoRelatorio key={relatorio.id} relatorio={relatorio} />
           ))}
