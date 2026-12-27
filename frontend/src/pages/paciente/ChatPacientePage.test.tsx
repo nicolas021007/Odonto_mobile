@@ -10,18 +10,31 @@ import { renderizarComProviders, stubAutenticacao } from '../../test/renderizar'
 vi.mock('../../services/paciente/pacienteService');
 vi.mock('../../services/mensagem/mensagemService');
 
+const CONTATOS = [
+  {
+    profissionalId: '11111111-1111-1111-1111-111111111111',
+    nome: 'Dr. Melo',
+    nomeExibicao: 'Dr. Melo',
+    especialidade: 'Clínico geral',
+  },
+];
+
 const MENSAGENS = [
   {
     id: '77777777-1111-1111-1111-111111111111',
     remetente: 'DENTISTA',
     texto: 'Olá, Lucas! Como posso te ajudar antes da consulta?',
     enviadaEm: '2026-12-24T09:00:00-03:00',
+    profissionalId: '11111111-1111-1111-1111-111111111111',
+    nomeProfissional: 'Dr. Melo',
   },
   {
     id: '77777777-2222-2222-2222-222222222222',
     remetente: 'PACIENTE',
     texto: 'Gostaria de saber se devo jejuar.',
     enviadaEm: '2026-12-24T09:05:00-03:00',
+    profissionalId: '11111111-1111-1111-1111-111111111111',
+    nomeProfissional: 'Dr. Melo',
   },
 ];
 
@@ -30,6 +43,7 @@ describe('ChatPacientePage', () => {
     vi.clearAllMocks();
     stubAutenticacao();
     vi.mocked(pacienteService.obterPaciente).mockResolvedValue(PACIENTE);
+    vi.mocked(mensagemService.listarContatosChat).mockResolvedValue(CONTATOS);
     vi.mocked(mensagemService.listarMensagens).mockResolvedValue(MENSAGENS);
   });
 
@@ -40,19 +54,25 @@ describe('ChatPacientePage', () => {
       remetente: 'PACIENTE',
       texto: 'Obrigado pela orientação!',
       enviadaEm: '2026-12-24T09:10:00-03:00',
+      profissionalId: '11111111-1111-1111-1111-111111111111',
+      nomeProfissional: 'Dr. Melo',
     });
 
     renderizarComProviders(<Rotas />, '/paciente/chat');
 
+    await screen.findByRole('option', { name: /Dr. Melo/ });
     expect(
       await screen.findByText('Olá, Lucas! Como posso te ajudar antes da consulta?'),
     ).toBeInTheDocument();
     expect(screen.getByText('Gostaria de saber se devo jejuar.')).toBeInTheDocument();
 
-    await usuario.type(screen.getByLabelText('Escreva sua dúvida sobre o atendimento'), 'Obrigado pela orientação!');
-    await usuario.click(screen.getByRole('button', { name: 'Enviar' }));
+    await usuario.type(screen.getByLabelText('Mensagem para o dentista'), 'Obrigado pela orientação!');
+    await usuario.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
 
-    expect(mensagemService.enviarMensagem).toHaveBeenCalledWith('Obrigado pela orientação!');
+    expect(mensagemService.enviarMensagem).toHaveBeenCalledWith(
+      'Obrigado pela orientação!',
+      '11111111-1111-1111-1111-111111111111',
+    );
   });
 
   it('exibe toast de erro quando o envio falha', async () => {
@@ -65,8 +85,8 @@ describe('ChatPacientePage', () => {
     renderizarComProviders(<Rotas />, '/paciente/chat');
     await screen.findByText('Gostaria de saber se devo jejuar.');
 
-    await usuario.type(screen.getByLabelText('Escreva sua dúvida sobre o atendimento'), 'Dúvida');
-    await usuario.click(screen.getByRole('button', { name: 'Enviar' }));
+    await usuario.type(screen.getByLabelText('Mensagem para o dentista'), 'Dúvida');
+    await usuario.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
 
     expect(await screen.findByText('Não foi possível enviar sua mensagem.')).toBeInTheDocument();
   });

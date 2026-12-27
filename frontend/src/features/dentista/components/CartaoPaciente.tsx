@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Pencil } from 'lucide-react';
+import { MessageCircle, Pencil } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
 import { useToast } from '../../../components/ui/ToastContexto';
 import { useAtualizarObservacoesClinicas } from '../../../hooks/useDadosDentista';
 import {
@@ -93,14 +94,23 @@ export function CartaoPaciente({ paciente }: { paciente: PacienteDentista }) {
             <strong>Observações clínicas:</strong>{' '}
             {paciente.observacoesClinicas?.trim() || 'Sem observações adicionais.'}
           </p>
-          <button
-            type="button"
-            onClick={aoEditar}
-            className="flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-institucional hover:underline"
-          >
-            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-            Editar observações
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={aoEditar}
+              className="flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-institucional hover:underline"
+            >
+              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              Editar observações
+            </button>
+            <Link
+              to={`/dentista/chat/${paciente.id}`}
+              className="flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-institucional hover:underline"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              Abrir chat
+            </Link>
+          </div>
         </div>
       )}
     </article>

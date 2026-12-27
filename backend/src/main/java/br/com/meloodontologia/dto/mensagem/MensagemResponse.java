@@ -7,6 +7,8 @@ public record MensagemResponse(
     UUID id,
     String remetente,
     String texto,
-    OffsetDateTime enviadaEm
+    OffsetDateTime enviadaEm,
+    UUID profissionalId,
+    String nomeProfissional
 ) {
 }

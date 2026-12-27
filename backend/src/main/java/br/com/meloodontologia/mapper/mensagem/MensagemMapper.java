@@ -12,7 +12,9 @@ public class MensagemMapper {
             mensagem.getId(),
             mensagem.getRemetente().name(),
             mensagem.getTexto(),
-            mensagem.getEnviadaEm()
+            mensagem.getEnviadaEm(),
+            mensagem.getProfissional() != null ? mensagem.getProfissional().getId() : null,
+            mensagem.getProfissional() != null ? mensagem.getProfissional().getNomeExibicao() : null
         );
     }
 }

@@ -1,5 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as dentistaService from '../services/dentista/dentistaService';
+import {
+  enviarMensagemDentista,
+  listarMensagensDentista,
+} from '../services/mensagem/mensagemService';
 import type {
   EdicaoObservacoesClinicas,
   EdicaoPerfilProfissional,
@@ -15,6 +19,7 @@ export const CHAVES_DENTISTA = {
   pacientes: ['dentista-pacientes'] as const,
   relatorios: ['dentista-relatorios'] as const,
   perfil: ['dentista-perfil'] as const,
+  chat: ['dentista-chat'] as const,
 };
 
 export function useResumoDentista() {
@@ -96,6 +101,24 @@ export function useAtualizarPerfilDentista() {
     mutationFn: (dados: EdicaoPerfilProfissional) => dentistaService.atualizarPerfilDentista(dados),
     onSuccess: (perfil) => {
       queryClient.setQueryData(CHAVES_DENTISTA.perfil, perfil);
+    },
+  });
+}
+
+export function useMensagensDentista(pacienteId?: string) {
+  return useQuery({
+    queryKey: [...CHAVES_DENTISTA.chat, pacienteId ?? 'nenhum'],
+    queryFn: () => listarMensagensDentista(pacienteId!),
+    enabled: Boolean(pacienteId),
+  });
+}
+
+export function useEnviarMensagemDentista(pacienteId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (texto: string) => enviarMensagemDentista(pacienteId, texto),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: [...CHAVES_DENTISTA.chat, pacienteId] });
     },
   });
 }
