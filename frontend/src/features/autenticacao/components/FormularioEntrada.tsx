@@ -5,7 +5,10 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { useToast } from '../../../components/ui/ToastContexto';
 import { useAutenticacao } from '../../../hooks/useAutenticacao';
-import { entradaSchema, type EntradaFormulario } from '../../../schemas/autenticacao/autenticacaoSchema';
+import {
+  entradaSchema,
+  type EntradaFormulario,
+} from '../../../schemas/autenticacao/autenticacaoSchema';
 import type { PerfilUsuario } from '../../../types/usuario';
 import { LogoMelo } from '../../../components/marca/LogoMelo';
 
@@ -48,7 +51,7 @@ export function FormularioEntrada({ perfil }: Props) {
 
   return (
     <main className="flex min-h-screen flex-col bg-fundo pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-10">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-10 sm:max-w-lg lg:max-w-xl lg:py-14">
         <div className="mb-8 flex flex-col items-center gap-4 text-center">
           <LogoMelo className="h-auto w-52" />
           <div>
@@ -139,9 +142,9 @@ export function FormularioEntrada({ perfil }: Props) {
               Ainda não tem conta? Cadastre-se
             </Link>
           ) : (
-            <p className="text-tinta/60">
-              Acesso restrito a dentistas e equipe cadastrada.
-            </p>
+            <Link to="/cadastro-dentista" className="font-semibold text-institucional underline">
+              Ainda não tem conta? Cadastre-se como dentista
+            </Link>
           )}
           <Link to={rotaAlternativa} className="min-h-11 py-2 font-medium text-tinta/70 underline">
             {perfil === 'DENTISTA' ? 'Entrar como paciente' : 'Sou dentista ou equipe'}

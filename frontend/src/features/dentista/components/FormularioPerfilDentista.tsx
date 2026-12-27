@@ -54,7 +54,10 @@ export function FormularioPerfilDentista({ perfil, aoCancelar, aoConcluir }: Pro
   });
 
   return (
-    <section className="ui-card space-y-3.5 p-5" aria-label="Editar dados profissionais">
+    <section
+      className="ui-card mx-auto space-y-3.5 p-5 sm:p-6 lg:max-w-4xl"
+      aria-label="Editar dados profissionais"
+    >
       <div className="flex items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-institucional">
@@ -108,11 +111,7 @@ export function FormularioPerfilDentista({ perfil, aoCancelar, aoConcluir }: Pro
             <label htmlFor="prof-duracao" className="mb-1 block text-xs font-semibold text-tinta">
               Duração Padrão da Consulta
             </label>
-            <select
-              id="prof-duracao"
-              className="field-input"
-              {...register('duracaoPadraoMinutos')}
-            >
+            <select id="prof-duracao" className="field-input" {...register('duracaoPadraoMinutos')}>
               {DURACOES_PADRAO.map((minutos) => (
                 <option key={minutos} value={minutos}>
                   {minutos} min
@@ -124,7 +123,10 @@ export function FormularioPerfilDentista({ perfil, aoCancelar, aoConcluir }: Pro
         </div>
 
         <div>
-          <label htmlFor="prof-especialidade" className="mb-1 block text-xs font-semibold text-tinta">
+          <label
+            htmlFor="prof-especialidade"
+            className="mb-1 block text-xs font-semibold text-tinta"
+          >
             Especialidade(s)
           </label>
           <input
@@ -141,14 +143,24 @@ export function FormularioPerfilDentista({ perfil, aoCancelar, aoConcluir }: Pro
             <label htmlFor="prof-clinica" className="mb-1 block text-xs font-semibold text-tinta">
               Nome do Consultório
             </label>
-            <input id="prof-clinica" type="text" className="field-input" {...register('clinicaNome')} />
+            <input
+              id="prof-clinica"
+              type="text"
+              className="field-input"
+              {...register('clinicaNome')}
+            />
             <CampoErro mensagem={errors.clinicaNome?.message} />
           </div>
           <div>
             <label htmlFor="prof-endereco" className="mb-1 block text-xs font-semibold text-tinta">
               Endereço do Consultório
             </label>
-            <input id="prof-endereco" type="text" className="field-input" {...register('endereco')} />
+            <input
+              id="prof-endereco"
+              type="text"
+              className="field-input"
+              {...register('endereco')}
+            />
             <CampoErro mensagem={errors.endereco?.message} />
           </div>
         </div>
@@ -158,7 +170,12 @@ export function FormularioPerfilDentista({ perfil, aoCancelar, aoConcluir }: Pro
             <label htmlFor="prof-telefone" className="mb-1 block text-xs font-semibold text-tinta">
               Telefone / Contato
             </label>
-            <input id="prof-telefone" type="tel" className="field-input" {...register('telefone')} />
+            <input
+              id="prof-telefone"
+              type="tel"
+              className="field-input"
+              {...register('telefone')}
+            />
             <CampoErro mensagem={errors.telefone?.message} />
           </div>
           <div>

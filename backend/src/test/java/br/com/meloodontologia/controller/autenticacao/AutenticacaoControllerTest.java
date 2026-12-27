@@ -109,4 +109,22 @@ class AutenticacaoControllerTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.perfil").value("PACIENTE"));
     }
+
+    @Test
+    void cadastroDentistaCriaContaComPerfilDentista() throws Exception {
+        MvcResult inicio = mockMvc.perform(get("/api/autenticacao/me"))
+            .andExpect(status().isUnauthorized())
+            .andReturn();
+        Cookie xsrf = inicio.getResponse().getCookie("XSRF-TOKEN");
+        org.junit.jupiter.api.Assertions.assertNotNull(xsrf);
+
+        mockMvc.perform(post("/api/autenticacao/cadastro-dentista")
+                .cookie(xsrf)
+                .header("X-XSRF-TOKEN", xsrf.getValue())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"nome\":\"Dra. Ana Souza\",\"nomeExibicao\":\"Dra. Ana\",\"cro\":\"CRO-SE 9999\",\"especialidade\":\"Ortodontia\",\"email\":\"dra.ana@exemplo.com\",\"senha\":\"senha1234\"}"))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.perfil").value("DENTISTA"))
+            .andExpect(jsonPath("$.email").value("dra.ana@exemplo.com"));
+    }
 }

@@ -34,8 +34,8 @@ export function EtapaHorario({
       <div>
         <h1 className="text-lg font-bold text-tinta">Escolha o horário</h1>
         <p className="text-xs text-textoSuave">
-          Dia selecionado:{' '}
-          <strong className="font-mono text-institucional">{dataFormatada}</strong> • Duração:{' '}
+          Dia selecionado: <strong className="font-mono text-institucional">{dataFormatada}</strong>{' '}
+          • Duração:{' '}
           <strong className="font-mono">{duracaoMinutos ? `${duracaoMinutos} min` : '—'}</strong>
         </p>
       </div>
@@ -63,7 +63,7 @@ export function EtapaHorario({
               <p className="text-xs font-bold uppercase tracking-wider text-institucional">
                 {turno.periodo}
               </p>
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
                 {turno.horarios.map((slot) =>
                   slot.disponivel ? (
                     <button
@@ -98,7 +98,7 @@ export function EtapaHorario({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5">
         <button type="button" onClick={aoVoltar} className="btn-secondary text-xs sm:text-sm">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar

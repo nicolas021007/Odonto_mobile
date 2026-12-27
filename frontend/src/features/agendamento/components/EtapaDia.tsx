@@ -40,7 +40,7 @@ export function EtapaDia({
         </p>
       </div>
 
-      <div className="ui-card space-y-4 p-4">
+      <div className="ui-card mx-auto max-w-lg space-y-4 p-4">
         <div className="flex items-center justify-between">
           <button
             type="button"
@@ -135,7 +135,7 @@ export function EtapaDia({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2.5">
         <button type="button" onClick={aoVoltar} className="btn-secondary text-xs sm:text-sm">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar

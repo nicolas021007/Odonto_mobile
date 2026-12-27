@@ -4,8 +4,13 @@ import {
   obterMe,
   sair,
   cadastrar,
+  cadastrarDentista,
 } from '../services/autenticacao/autenticacaoService';
-import type { CadastroFormulario, EntradaFormulario } from '../schemas/autenticacao/autenticacaoSchema';
+import type {
+  CadastroDentistaFormulario,
+  CadastroFormulario,
+  EntradaFormulario,
+} from '../schemas/autenticacao/autenticacaoSchema';
 
 export const CHAVE_USUARIO = ['usuario-atual'] as const;
 
@@ -30,6 +35,11 @@ export function useAutenticacao() {
     onSuccess: (usuario) => queryClient.setQueryData(CHAVE_USUARIO, usuario),
   });
 
+  const cadastroDentistaMutation = useMutation({
+    mutationFn: cadastrarDentista,
+    onSuccess: (usuario) => queryClient.setQueryData(CHAVE_USUARIO, usuario),
+  });
+
   const saidaMutation = useMutation({
     mutationFn: sair,
     onSuccess: () => {
@@ -44,9 +54,11 @@ export function useAutenticacao() {
     erro: usuarioQuery.error,
     entrar: entradaMutation,
     cadastrar: cadastroMutation,
+    cadastrarDentista: cadastroDentistaMutation,
     sair: saidaMutation,
   };
 }
 
 export type DadosEntrada = EntradaFormulario;
 export type DadosCadastro = CadastroFormulario;
+export type DadosCadastroDentista = CadastroDentistaFormulario;

@@ -20,7 +20,7 @@ export function EtapaConfirmacao({
   aoVoltarInicio,
 }: Props) {
   return (
-    <div className="ui-card space-y-4 p-6 text-center">
+    <div className="ui-card mx-auto max-w-2xl space-y-4 p-6 text-center">
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-confirmacao text-white shadow-md">
         <Check className="h-9 w-9" strokeWidth={3} aria-hidden="true" />
       </div>
@@ -37,11 +37,19 @@ export function EtapaConfirmacao({
       </div>
 
       <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
-        <button type="button" onClick={aoLembrar} className="btn-secondary flex-1 text-xs sm:text-sm">
+        <button
+          type="button"
+          onClick={aoLembrar}
+          className="btn-secondary flex-1 text-xs sm:text-sm"
+        >
           <Bell className="h-4 w-4" aria-hidden="true" />
           Adicionar ao Lembrete
         </button>
-        <button type="button" onClick={aoVoltarInicio} className="btn-primary flex-1 text-xs sm:text-sm">
+        <button
+          type="button"
+          onClick={aoVoltarInicio}
+          className="btn-primary flex-1 text-xs sm:text-sm"
+        >
           <Home className="h-4 w-4" aria-hidden="true" />
           Voltar ao Início
         </button>

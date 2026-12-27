@@ -90,7 +90,7 @@ export function AgendarPacientePage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       <IndicadorEtapas etapa={etapa} />
 
       {etapa === 1 &&
@@ -180,9 +180,7 @@ export function AgendarPacientePage() {
           profissional={profissional}
           dataFormatada={dataFormatada}
           horario={horario ?? ''}
-          aoLembrar={() =>
-            mostrarToast(`Lembrete registrado para ${dataFormatada} às ${horario}.`)
-          }
+          aoLembrar={() => mostrarToast(`Lembrete registrado para ${dataFormatada} às ${horario}.`)}
           aoVoltarInicio={() => navegar('/paciente', { replace: true })}
         />
       )}

@@ -1,10 +1,4 @@
-import {
-  CalendarClock,
-  FileText,
-  LayoutDashboard,
-  Stethoscope,
-  UsersRound,
-} from 'lucide-react';
+import { CalendarClock, FileText, LayoutDashboard, Stethoscope, UsersRound } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const ABAS = [
@@ -17,27 +11,29 @@ const ABAS = [
 
 export function NavegaçãoInferiorDentista() {
   return (
-    <nav
-      aria-label="Navegação principal"
-      className="grid grid-cols-5 gap-0.5 border-t border-borda bg-superficie px-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5"
-    >
-      {ABAS.map(({ para, rotulo, Icone, fim }) => (
-        <NavLink
-          key={para}
-          to={para}
-          end={fim}
-          className={({ isActive }) =>
-            `flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] whitespace-nowrap transition sm:text-[11px] ${
-              isActive
-                ? 'bg-suave font-bold text-institucional'
-                : 'font-medium text-textoSuave hover:text-tinta'
-            }`
-          }
-        >
-          <Icone className="h-[18px] w-[18px]" aria-hidden="true" />
-          <span>{rotulo}</span>
-        </NavLink>
-      ))}
-    </nav>
+    <div className="border-t border-borda bg-superficie pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+      <nav
+        aria-label="Navegação principal"
+        className="mx-auto grid w-full max-w-xl grid-cols-5 gap-0.5 px-1 pt-1.5 lg:max-w-3xl"
+      >
+        {ABAS.map(({ para, rotulo, Icone, fim }) => (
+          <NavLink
+            key={para}
+            to={para}
+            end={fim}
+            className={({ isActive }) =>
+              `flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl text-[10.5px] whitespace-nowrap transition sm:text-[11px] ${
+                isActive
+                  ? 'bg-suave font-bold text-institucional'
+                  : 'font-medium text-textoSuave hover:text-tinta'
+              }`
+            }
+          >
+            <Icone className="h-[18px] w-[18px]" aria-hidden="true" />
+            <span>{rotulo}</span>
+          </NavLink>
+        ))}
+      </nav>
+    </div>
   );
 }

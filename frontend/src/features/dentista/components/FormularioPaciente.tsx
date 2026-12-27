@@ -40,12 +40,18 @@ export function FormularioPaciente({ aoCancelar, aoConcluir }: Props) {
       aoConcluir();
     } catch (erro) {
       const api = erro as ErroApi;
-      mostrarToast(api.campos?.[0]?.mensagem || api.mensagem || 'Não foi possível cadastrar.', 'erro');
+      mostrarToast(
+        api.campos?.[0]?.mensagem || api.mensagem || 'Não foi possível cadastrar.',
+        'erro',
+      );
     }
   });
 
   return (
-    <section className="ui-card space-y-4 p-5" aria-label="Cadastrar novo paciente">
+    <section
+      className="ui-card mx-auto space-y-4 p-5 sm:p-6 lg:max-w-4xl"
+      aria-label="Cadastrar novo paciente"
+    >
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-base font-bold text-tinta">Cadastrar Novo Paciente</h1>
         <button
@@ -74,7 +80,10 @@ export function FormularioPaciente({ aoCancelar, aoConcluir }: Props) {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="paciente-telefone" className="mb-1 block text-xs font-semibold text-tinta">
+            <label
+              htmlFor="paciente-telefone"
+              className="mb-1 block text-xs font-semibold text-tinta"
+            >
               Telefone / WhatsApp
             </label>
             <input
@@ -104,7 +113,10 @@ export function FormularioPaciente({ aoCancelar, aoConcluir }: Props) {
         </div>
 
         <div>
-          <label htmlFor="paciente-alergias" className="mb-1 block text-xs font-semibold text-tinta">
+          <label
+            htmlFor="paciente-alergias"
+            className="mb-1 block text-xs font-semibold text-tinta"
+          >
             Alergias ou restrições
           </label>
           <input
@@ -134,7 +146,11 @@ export function FormularioPaciente({ aoCancelar, aoConcluir }: Props) {
           <CampoErro mensagem={errors.observacoesClinicas?.message} />
         </div>
 
-        <button type="submit" disabled={isSubmitting} className="btn-primary w-full text-sm">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="btn-primary mx-auto w-full text-sm sm:max-w-sm"
+        >
           Salvar Paciente
         </button>
       </form>

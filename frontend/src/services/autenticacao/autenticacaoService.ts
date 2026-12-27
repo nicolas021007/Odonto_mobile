@@ -1,5 +1,9 @@
 import { requisicao } from '../api/clienteHttp';
-import type { CadastroFormulario, EntradaFormulario } from '../../schemas/autenticacao/autenticacaoSchema';
+import type {
+  CadastroDentistaFormulario,
+  CadastroFormulario,
+  EntradaFormulario,
+} from '../../schemas/autenticacao/autenticacaoSchema';
 import type { UsuarioAutenticado } from '../../types/usuario';
 
 export async function entrar(dados: EntradaFormulario): Promise<UsuarioAutenticado> {
@@ -11,6 +15,15 @@ export async function entrar(dados: EntradaFormulario): Promise<UsuarioAutentica
 
 export async function cadastrar(dados: CadastroFormulario): Promise<UsuarioAutenticado> {
   return requisicao<UsuarioAutenticado>('/autenticacao/cadastro', {
+    method: 'POST',
+    body: JSON.stringify(dados),
+  });
+}
+
+export async function cadastrarDentista(
+  dados: CadastroDentistaFormulario,
+): Promise<UsuarioAutenticado> {
+  return requisicao<UsuarioAutenticado>('/autenticacao/cadastro-dentista', {
     method: 'POST',
     body: JSON.stringify(dados),
   });

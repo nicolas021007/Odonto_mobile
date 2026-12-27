@@ -32,7 +32,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ContextoToast.Provider value={valor}>
       {children}
       <div
-        className="pointer-events-none fixed inset-x-4 top-4 z-50 mx-auto flex max-w-md flex-col gap-2"
+        className="pointer-events-none fixed inset-x-4 top-4 z-50 mx-auto flex max-w-md flex-col gap-2 sm:max-w-lg"
         aria-live="polite"
       >
         {itens.map((item) => (

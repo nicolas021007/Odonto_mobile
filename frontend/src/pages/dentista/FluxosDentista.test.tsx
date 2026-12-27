@@ -45,6 +45,10 @@ describe('Painel do dentista', () => {
       expect(navegacao).toHaveTextContent(rotulo);
     }
     expect(navegacao.className).toContain('grid-cols-5');
+
+    const moldura = screen.getByRole('main').parentElement;
+    expect(moldura?.className).toContain('sm:max-w-3xl');
+    expect(moldura?.className).toContain('lg:max-w-[1220px]');
   });
 
   it('filtra a agenda por status e aplica a regra de conflito 409 ao agendar', async () => {
@@ -136,7 +140,9 @@ describe('Painel do dentista', () => {
       titulo: 'Retorno de controle',
       resumo: 'Sem intercorrências no retorno.',
     });
-    expect(await screen.findByText('Relatório salvo no histórico de atendimentos.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Relatório salvo no histórico de atendimentos.'),
+    ).toBeInTheDocument();
   });
 
   it('exibe e edita o perfil profissional', async () => {

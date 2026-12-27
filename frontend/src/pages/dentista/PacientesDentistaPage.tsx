@@ -25,7 +25,7 @@ export function PacientesDentistaPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-bold text-tinta">Pacientes & Cuidados Clínicos</h1>
+        <h1 className="text-lg font-bold text-tinta sm:text-xl">Pacientes & Cuidados Clínicos</h1>
         <button
           type="button"
           onClick={() => setFormularioAberto(true)}
@@ -71,7 +71,7 @@ export function PacientesDentistaPage() {
           }
         />
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {pacientesQuery.data.map((paciente) => (
             <CartaoPaciente key={paciente.id} paciente={paciente} />
           ))}

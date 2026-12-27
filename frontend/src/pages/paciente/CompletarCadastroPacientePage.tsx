@@ -61,7 +61,7 @@ export function CompletarCadastroPacientePage() {
 
   return (
     <main className="flex min-h-screen flex-col bg-fundo pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 py-6">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 py-6 sm:max-w-2xl lg:max-w-3xl lg:px-8 lg:py-10">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex min-h-11 items-center text-xs font-bold text-institucional">
             <ArrowLeft className="mr-1 h-4 w-4" aria-hidden="true" />
@@ -77,7 +77,8 @@ export function CompletarCadastroPacientePage() {
           </span>
           <h1 className="text-xl font-bold text-tinta">Complete seu cadastro</h1>
           <p className="text-xs leading-relaxed text-textoSuave">
-            Precisamos dessas informações para personalizar seu acolhimento e agendar suas consultas.
+            Precisamos dessas informações para personalizar seu acolhimento e agendar suas
+            consultas.
           </p>
         </div>
 
@@ -115,7 +116,10 @@ export function CompletarCadastroPacientePage() {
             </div>
 
             <div>
-              <label htmlFor="telefone" className="mb-1.5 block text-xs font-bold text-institucional">
+              <label
+                htmlFor="telefone"
+                className="mb-1.5 block text-xs font-bold text-institucional"
+              >
                 Telefone
               </label>
               <input
@@ -192,7 +196,9 @@ export function CompletarCadastroPacientePage() {
               aria-invalid={Boolean(errors.alergias)}
               {...register('alergias')}
             />
-            {errors.alergias && <p className="mt-1 text-xs text-red-700">{errors.alergias.message}</p>}
+            {errors.alergias && (
+              <p className="mt-1 text-xs text-red-700">{errors.alergias.message}</p>
+            )}
           </div>
 
           <button type="submit" disabled={isSubmitting} className="btn-primary w-full text-sm">

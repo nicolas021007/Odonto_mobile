@@ -51,7 +51,7 @@ export function RotaProtegida({ perfil, titulo, children }: Props) {
   return (
     <main className="flex min-h-screen flex-col bg-fundo pb-[env(safe-area-inset-bottom)]">
       <header className="border-b border-institucional/10 bg-superficie px-5 py-3">
-        <div className="mx-auto flex max-w-md items-center justify-between gap-3">
+        <div className="mx-auto flex max-w-md items-center justify-between gap-3 sm:max-w-2xl lg:max-w-4xl">
           <LogoMelo className="h-10 w-auto" />
           <button
             type="button"
@@ -65,7 +65,7 @@ export function RotaProtegida({ perfil, titulo, children }: Props) {
           </button>
         </div>
       </header>
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-8">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-8 sm:max-w-2xl lg:max-w-4xl">
         <div>
           <p className="font-titulo text-xs font-semibold uppercase tracking-[0.18em] text-institucional">
             {perfil === 'DENTISTA' ? 'Área da equipe' : 'Área do paciente'}

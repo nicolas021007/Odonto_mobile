@@ -20,9 +20,9 @@ export function CabecalhoPaciente() {
   };
 
   return (
-    <header className="flex items-center justify-between gap-2 border-b border-borda bg-superficie px-4 py-3">
+    <header className="flex items-center justify-between gap-2 border-b border-borda bg-superficie px-4 py-3 sm:px-6 lg:px-8">
       <Link to="/paciente" aria-label="Ir para o início" className="flex min-h-11 items-center">
-        <LogoMelo className="h-8 w-auto" />
+        <LogoMelo className="h-8 w-auto sm:h-9" />
       </Link>
       <nav className="flex items-center gap-1.5" aria-label="Ações do cabeçalho">
         <Link

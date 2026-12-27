@@ -1,13 +1,16 @@
 package br.com.meloodontologia.service.autenticacao;
 
+import br.com.meloodontologia.domain.profissional.Profissional;
 import br.com.meloodontologia.domain.usuario.PerfilUsuario;
 import br.com.meloodontologia.domain.usuario.Usuario;
+import br.com.meloodontologia.dto.autenticacao.CadastroDentistaRequest;
 import br.com.meloodontologia.dto.autenticacao.CadastroRequest;
 import br.com.meloodontologia.dto.autenticacao.EntradaRequest;
 import br.com.meloodontologia.dto.autenticacao.UsuarioResponse;
 import br.com.meloodontologia.exception.AutenticacaoInvalidaException;
 import br.com.meloodontologia.exception.RegraDeNegocioException;
 import br.com.meloodontologia.mapper.usuario.UsuarioMapper;
+import br.com.meloodontologia.repository.profissional.ProfissionalRepository;
 import br.com.meloodontologia.repository.usuario.UsuarioRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,6 +18,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.Locale;
@@ -28,20 +32,24 @@ public class AutenticacaoService {
         "$2a$12$C6UzMDM.H6dfI/f/IKcEeOJHfMHuGZ0r5Q4oK9d3xJ1mR7vI1pNQu";
 
     private final UsuarioRepository usuarioRepository;
+    private final ProfissionalRepository profissionalRepository;
     private final SessaoService sessaoService;
     private final UsuarioMapper usuarioMapper;
     private final PasswordEncoder codificadorSenha;
 
     public AutenticacaoService(UsuarioRepository usuarioRepository,
+                               ProfissionalRepository profissionalRepository,
                                SessaoService sessaoService,
                                UsuarioMapper usuarioMapper,
                                PasswordEncoder codificadorSenha) {
         this.usuarioRepository = usuarioRepository;
+        this.profissionalRepository = profissionalRepository;
         this.sessaoService = sessaoService;
         this.usuarioMapper = usuarioMapper;
         this.codificadorSenha = codificadorSenha;
     }
 
+    @Transactional
     public UsuarioResponse cadastrar(CadastroRequest requisicao, HttpServletResponse resposta) {
         String email = normalizarEmail(requisicao.email());
         if (usuarioRepository.existsByEmail(email)) {
@@ -55,6 +63,43 @@ public class AutenticacaoService {
             OffsetDateTime.now()
         );
         usuarioRepository.save(usuario);
+        sessaoService.criarSessao(usuario, resposta);
+        return usuarioMapper.paraResponse(usuario);
+    }
+
+    @Transactional
+    public UsuarioResponse cadastrarDentista(CadastroDentistaRequest requisicao, HttpServletResponse resposta) {
+        String email = normalizarEmail(requisicao.email());
+        if (usuarioRepository.existsByEmail(email)) {
+            throw new RegraDeNegocioException("Este e-mail já está cadastrado.");
+        }
+        String cro = requisicao.cro().trim();
+        if (profissionalRepository.existsByCro(cro)) {
+            throw new RegraDeNegocioException("Este CRO já está cadastrado.");
+        }
+
+        OffsetDateTime agora = OffsetDateTime.now();
+        Usuario usuario = new Usuario(
+            UUID.randomUUID(),
+            email,
+            codificadorSenha.encode(requisicao.senha()),
+            PerfilUsuario.DENTISTA,
+            agora
+        );
+        usuarioRepository.save(usuario);
+
+        Profissional profissional = new Profissional(
+            UUID.randomUUID(),
+            usuario,
+            requisicao.nome().trim(),
+            requisicao.nomeExibicao().trim(),
+            cro,
+            requisicao.especialidade().trim(),
+            null,
+            agora
+        );
+        profissionalRepository.save(profissional);
+
         sessaoService.criarSessao(usuario, resposta);
         return usuarioMapper.paraResponse(usuario);
     }
