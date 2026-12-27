@@ -2,7 +2,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { obterClinica } from '../services/clinica/clinicaService';
 import { consultarDisponibilidade } from '../services/disponibilidade/disponibilidadeService';
 import { criarAgendamento, listarAgendamentos } from '../services/agendamento/agendamentoService';
-import { enviarMensagem, listarMensagens } from '../services/mensagem/mensagemService';
+import {
+  enviarMensagem,
+  listarContatosChat,
+  listarMensagens,
+} from '../services/mensagem/mensagemService';
 import {
   atualizarPreferenciaConforto,
   cadastrarPaciente,
@@ -20,6 +24,7 @@ export const CHAVES = {
   paciente: ['paciente-me'] as const,
   agendamentos: ['agendamentos'] as const,
   mensagens: ['mensagens'] as const,
+  contatosChat: ['contatos-chat'] as const,
   disponibilidade: ['disponibilidade'] as const,
 };
 
@@ -47,8 +52,15 @@ export function useAgendamentos() {
   return useQuery({ queryKey: CHAVES.agendamentos, queryFn: listarAgendamentos });
 }
 
-export function useMensagens() {
-  return useQuery({ queryKey: CHAVES.mensagens, queryFn: listarMensagens });
+export function useMensagens(profissionalId?: string) {
+  return useQuery({
+    queryKey: [...CHAVES.mensagens, profissionalId ?? 'todos'],
+    queryFn: () => listarMensagens(profissionalId),
+  });
+}
+
+export function useContatosChat() {
+  return useQuery({ queryKey: CHAVES.contatosChat, queryFn: listarContatosChat });
 }
 
 export function useDisponibilidade(
@@ -76,10 +88,10 @@ export function useCriarAgendamento() {
   });
 }
 
-export function useEnviarMensagem() {
+export function useEnviarMensagem(profissionalId?: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (texto: string) => enviarMensagem(texto),
+    mutationFn: (texto: string) => enviarMensagem(texto, profissionalId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: CHAVES.mensagens });
     },

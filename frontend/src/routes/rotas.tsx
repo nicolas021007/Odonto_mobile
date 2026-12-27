@@ -17,6 +17,7 @@ import { AgendaDentistaPage } from '../pages/dentista/AgendaDentistaPage';
 import { PacientesDentistaPage } from '../pages/dentista/PacientesDentistaPage';
 import { RelatoriosDentistaPage } from '../pages/dentista/RelatoriosDentistaPage';
 import { PerfilDentistaPage } from '../pages/dentista/PerfilDentistaPage';
+import { ChatDentistaPage } from '../pages/dentista/ChatDentistaPage';
 import { RotaProtegida } from './RotaProtegida';
 
 export function Rotas() {
@@ -63,6 +64,7 @@ export function Rotas() {
         <Route index element={<ResumoDentistaPage />} />
         <Route path="agenda" element={<AgendaDentistaPage />} />
         <Route path="pacientes" element={<PacientesDentistaPage />} />
+        <Route path="chat/:pacienteId" element={<ChatDentistaPage />} />
         <Route path="relatorios" element={<RelatoriosDentistaPage />} />
         <Route path="perfil" element={<PerfilDentistaPage />} />
       </Route>

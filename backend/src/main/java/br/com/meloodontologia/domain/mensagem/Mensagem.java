@@ -1,6 +1,7 @@
 package br.com.meloodontologia.domain.mensagem;
 
 import br.com.meloodontologia.domain.paciente.Paciente;
+import br.com.meloodontologia.domain.profissional.Profissional;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -25,6 +26,10 @@ public class Mensagem {
     @JoinColumn(name = "paciente_id", nullable = false)
     private Paciente paciente;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "profissional_id")
+    private Profissional profissional;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "remetente", nullable = false, length = 20)
     private RemetenteMensagem remetente;
@@ -40,8 +45,14 @@ public class Mensagem {
 
     public Mensagem(UUID id, Paciente paciente, RemetenteMensagem remetente, String texto,
                     OffsetDateTime enviadaEm) {
+        this(id, paciente, null, remetente, texto, enviadaEm);
+    }
+
+    public Mensagem(UUID id, Paciente paciente, Profissional profissional, RemetenteMensagem remetente,
+                    String texto, OffsetDateTime enviadaEm) {
         this.id = id;
         this.paciente = paciente;
+        this.profissional = profissional;
         this.remetente = remetente;
         this.texto = texto;
         this.enviadaEm = enviadaEm;
@@ -53,6 +64,10 @@ public class Mensagem {
 
     public Paciente getPaciente() {
         return paciente;
+    }
+
+    public Profissional getProfissional() {
+        return profissional;
     }
 
     public RemetenteMensagem getRemetente() {
